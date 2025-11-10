@@ -59,6 +59,7 @@ def org_to_html(org_content: str, image_attachments: Dict[str, str] = None, imag
     list_items = []
     current_paragraph = []
     current_list_item = []  # For multi-line list items
+    quote_paragraphs = []  # Collect all paragraphs within a quote block
 
     for line in lines:
         stripped = line.strip()
@@ -74,15 +75,24 @@ def org_to_html(org_content: str, image_attachments: Dict[str, str] = None, imag
                 list_items = []
                 in_list = False
             if current_paragraph:
-                html_parts.append(f"<p>{'<br>'.join(current_paragraph)}</p>")
+                html_parts.append(f"<p>{' '.join(current_paragraph)}</p>")
                 current_paragraph = []
             in_quote = True
+            quote_paragraphs = []
             continue
 
         if stripped == '#+END_QUOTE':
+            # Flush any remaining paragraph content
             if current_paragraph:
-                html_parts.append(f"<blockquote><p>{'<br>'.join(current_paragraph)}</p></blockquote>")
+                quote_paragraphs.append(' '.join(current_paragraph))
                 current_paragraph = []
+
+            # Build blockquote with all paragraphs
+            if quote_paragraphs:
+                quote_html = ''.join(f"<p>{para}</p>" for para in quote_paragraphs)
+                html_parts.append(f"<blockquote>{quote_html}</blockquote>")
+                quote_paragraphs = []
+
             in_quote = False
             continue
 
@@ -100,8 +110,13 @@ def org_to_html(org_content: str, image_attachments: Dict[str, str] = None, imag
                 in_list = False
             # Flush paragraph
             if current_paragraph:
-                html_parts.append(f"<p>{'<br>'.join(current_paragraph)}</p>")
-                current_paragraph = []
+                if in_quote:
+                    # Add paragraph to quote collection
+                    quote_paragraphs.append(' '.join(current_paragraph))
+                    current_paragraph = []
+                else:
+                    html_parts.append(f"<p>{' '.join(current_paragraph)}</p>")
+                    current_paragraph = []
 
             # Add image
             image_path = image_match.group(1)
@@ -129,9 +144,11 @@ def org_to_html(org_content: str, image_attachments: Dict[str, str] = None, imag
             # Flush current paragraph
             if current_paragraph:
                 if in_quote:
-                    html_parts.append(f"<blockquote><p>{'<br>'.join(current_paragraph)}</p></blockquote>")
+                    # Add paragraph to quote collection
+                    quote_paragraphs.append(' '.join(current_paragraph))
+                    current_paragraph = []
                 else:
-                    html_parts.append(f"<p>{'<br>'.join(current_paragraph)}</p>")
+                    html_parts.append(f"<p>{' '.join(current_paragraph)}</p>")
                 current_paragraph = []
 
             # Flush previous list item if exists
@@ -165,10 +182,12 @@ def org_to_html(org_content: str, image_attachments: Dict[str, str] = None, imag
             # Flush current paragraph
             if current_paragraph:
                 if in_quote:
-                    html_parts.append(f"<blockquote><p>{'<br>'.join(current_paragraph)}</p></blockquote>")
+                    # Add paragraph to quote collection
+                    quote_paragraphs.append(' '.join(current_paragraph))
+                    current_paragraph = []
                 else:
-                    html_parts.append(f"<p>{'<br>'.join(current_paragraph)}</p>")
-                current_paragraph = []
+                    html_parts.append(f"<p>{' '.join(current_paragraph)}</p>")
+                    current_paragraph = []
             continue
 
         # Regular text line
@@ -183,9 +202,15 @@ def org_to_html(org_content: str, image_attachments: Dict[str, str] = None, imag
 
     if current_paragraph:
         if in_quote:
-            html_parts.append(f"<blockquote><p>{'<br>'.join(current_paragraph)}</p></blockquote>")
+            # Add final paragraph to quote collection
+            quote_paragraphs.append(' '.join(current_paragraph))
         else:
-            html_parts.append(f"<p>{'<br>'.join(current_paragraph)}</p>")
+            html_parts.append(f"<p>{' '.join(current_paragraph)}</p>")
+
+    # Flush any remaining quote block
+    if in_quote and quote_paragraphs:
+        quote_html = ''.join(f"<p>{para}</p>" for para in quote_paragraphs)
+        html_parts.append(f"<blockquote>{quote_html}</blockquote>")
 
     html = ''.join(html_parts)
 
