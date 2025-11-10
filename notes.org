@@ -1,0 +1,1661 @@
+
+* To Read
+** K-Level Reasoning: Establishing Higher Order Beliefs in Large Language Models for Strategic Reasoning
+https://arxiv.org/abs/2402.01521
+
+** Reasoning, Memorization, and Fine-Tuning Language Models for Non-Cooperative Games
+https://arxiv.org/abs/2410.14890
+** Be Selfish, But Wisely: Investigating the Impact of Agent Personality in Mixed-Motive Human-Agent Interactions
+https://arxiv.org/abs/2310.14404
+
+** Assessing Logical Puzzle Solving in Large Language Models: Insights from a Minesweeper Case Study
+https://arxiv.org/abs/2311.07387
+** Large Language Model Strategic Reasoning Evaluation through Behavioral Game Theory
+https://arxiv.org/abs/2502.20432
+
+** Are Large Language Models Strategic Decision Makers? A Study of Performance and Bias in Two-Player Non-Zero-Sum Games
+https://arxiv.org/abs/2407.04467
+
+** Playing repeated games with Large Language Models
+https://arxiv.org/pdf/2305.16867
+
+** Codenames as a Benchmark for Large Language Models
+https://arxiv.org/abs/2412.11373
+
+** Put Your Money Where Your Mouth Is: Evaluating Strategic Planning and Execution of LLM Agents in an Auction Arena
+https://arxiv.org/abs/2310.05746
+** Comprehensive Reassessment of Large-Scale Evaluation Outcomes in LLMs: A Multifaceted Statistical Approach
+http://arxiv.org/abs/2403.15250
+** When Benchmarks are Targets: Revealing the Sensitivity of Large Language Model Leaderboards
+https://arxiv.org/abs/2402.01781
+
+** Building an evaluation scale using item response theory
+** Understanding deep learning performance through an examination of test set difficulty: A psychometric case study
+** Clustering examples in multi-dataset benchmarks with item response theory
+** Re-evaluating Open-ended Evaluation of Large Language Models
+https://arxiv.org/abs/2502.20170
+
+* General
+** LLM as a Mastermind: A Survey of Strategic Reasoning with Large Language Models
+https://arxiv.org/abs/2404.01230
+
+- Good overview of "strategic reasoning" up to early 2024
+- Obligatory paper graph:
+[[./images/20250317-101951.png]]
+- Covers both tasks and environments, including an interesting section on
+  business/finance environments
+- Some good stuff on "auctions"
+- This whole paragraph is worth including in full:
+
+#+BEGIN_QUOTE
+
+A key challenge in strategic reasoning is the absence of unified benchmarks. While recently there
+are some benchmarks (Xu et al., 2023b; Duan et al., 2024; Chen et al., 2024) derived from classical
+game theoretical problems for strategic reasoning, the vast application range of strategic reasoning,
+from business strategy to complex system simulations, has led to a proliferation of customized
+solutions focused on novel scenarios rather than deep exploration within well-defined benchmarks.
+This trend hinders direct method comparisons and stifles progress under a common standard. Also,
+as mentioned in Section 5, in tasks of strategic reasoning, it is often necessary to use a combined
+quantitative and qualitative evaluation approach to comprehensively evaluate the performance of
+LLMs both in the reasoning process and the outcome, which presents challenges for the design
+of a unified benchmark. The strategic reasoning community urgently needs to collaborate on
+creating a suitable difficulty level, recognized benchmarks that cover its diverse applications.
+These benchmarks would facilitate algorithm performance assessment, method comparison, and drive
+innovation by defining clear metrics, representative datasets, and evaluation protocols. Such efforts
+could unify the field, enhance knowledge sharing, and accelerate technological development.
+
+#+END_QUOTE
+
+** Steering Language Models with Game-Theoretic Solvers
+https://arxiv.org/abs/2402.01704
+
+- This one might be a little too off the beaten path, but it does seem interesting
+- Apply nash solvers to natural language problems
+- Motivation: LLMs can generate some great, human looking text but they often
+  fail to kind of think rationally about things
+- Game theory models have been great at "thinking rationally" but bad at
+  generating text (obviously)
+- Map from dialogue to "extensive-form" games
+- Literally just do that mapping, pass it to a solver, and then tell the LLM
+  what it found
+- Good review of extensive form games and how they relate to LLM dialogues
+- No this is actually very relevant
+- Considers "actions" to be a behavioral set of instructions
+- I forget like half the game theory terms I used to know: CCE? PSRO?
+- Model's only seem to actually follow instructions like 75% of time? That seems
+  kind of important?
+- the reward model is also a little "eh"
+- This rocks, very clever:
+#+BEGIN_QUOTE
+We consider 200 procedurally generated games, and use 10 iterations of the CFR
+solver to approximate an equilibrium for each game. We then save T5 (Raffel et
+al., 2020) vector embeddings of each information state along with the optimal
+equilibrium policy returned by CFR for that infostate. This constitutes a
+length-768 string embedding paired with a distribution over |A| actions
+(instruction sets) for each infostate in each game.  We call the collection of
+such pairs our imitation dataset. With this dataset, it is then straightforward
+to train a neural network policy (also called neural equilibrium solver) to
+predict the equilibrium probabilities conditioned on the infostate
+observation.
+
+We find that a two-layer MLP trained over this dataset is sufficient to learn
+this distribution (see Appendix E for full architecture and training
+details). At test time, at any given turn in a dialogue, the dialogue history
+and game context are encoded as a (T5) vector observation; this observation is
+subsequently fed into our trained (MLP) neural equilibrium solver which predicts
+a distribution over instruction sets; we then sample a single instruction set
+from this distribution and pass it as input to an LLM along with the dialogue
+history and game context. This DIM−LLM , outlined in Figure 1, is then compared
+on held out games against the baseline DLLM.
+#+END_QUOTE
+
+** ChessGPT: Bridging Policy Learning and Language Modeling
+https://arxiv.org/abs/2306.09200
+
+- Humans learn from both experience (playing chess) and conceptual data (books
+  about chess). Most AI techniques focus on the former. The whole idea of this
+  work is combining the two together.
+- collect huge amounts of data from diverse domains: web data, conversation
+  data. They have a weird youtube processing pipeline
+- They additionally train a CLIP model which is pretty slick tbh. Can use it to
+  implement a policy which is pretty interesting
+- Don't do any actual RL with the GPT model, just RLHF on their question pairs
+- Evaluate on some weird tasks, one that is literally explicitly part of their
+  synthetic data collection
+- Very suspiciously does not allow the model to actually play chess
+- Incredibly suspicious that they do not actually evaluate it at playing
+  chess. Why not let it play chess!
+
+** Strategic Foundation Models
+https://hal.science/hal-04925309v1
+
+- A classic GLOM scenario: this paper describes not a model but the idea of a model
+- Call to action, not a lot of "meat" to it
+- Basically encouraging the further study of connecting game theory to existing LLMs
+
+** Puzzle Solving using Reasoning of Large Language Models: A Survey
+https://arxiv.org/abs/2402.11291
+
+- LLMs are surprisingly bad at puzzles, compared to humans
+- Thinks the distinction between ruled and ruleless puzzles in important?
+  ruled: suduko, ruleless: a riddle
+- Only focusing on puzzles that can be expressed as text
+- This is the taxonomy they are using:
+[[./images/20250318-100728.png]]
+
+- I feel like this isn't a great survey. it lists a lot of prompting techniques
+  that could in theory be applied to puzzle stuff. but not enough on puzzles
+- There is some work showing that LLMs can use logic solvers
+- Seem to be bad at Minesweeper? Feels like a representation problem
+- Someone finetuned OPT-1.3B to get good at poker (PokerGPT paper, which I will
+  read next)
+- Another reference to Werewolf/Avalon
+- There are actually a good number of word puzzle datasets out there. This has a
+  good list. Model's seem to be worse then humans?
+
+** PokerGPT: An End-to-End Lightweight Solver for Multi-Player Texas Hold'em via Large Language Model
+http://arxiv.org/abs/2401.06781
+- Turning a 1.3B model into a solver for poker
+- Focus on IIC games: imperfect information games
+- They seem to just finetune on games they scraped from Poker Stars
+
+** Are Large Vision Language Models Good Game Players?
+https://arxiv.org/abs/2503.02358
+** The Measures of Intelligence
+https://arxiv.org/pdf/1911.01547
+
+- Finally reading it
+- Definition of intelligence (From Mr. Legg): "Intelligence measures an agent's
+  ability to achieve goals in a wide range of environments"
+- focus on "achieve goals" -> build something that can achieve incredibly
+  complex goals, focus on "in a wide range of environments" -> building
+  something generalizable
+- "If intelligence lies in the process of acquiring skills, then there is no
+    task X such that skill at X demonstrates intelligence" "..unless X is
+    actually a meta-task involving skill acquisition across a broad range of tasks"
+- Humorous section on "AI Effect" which talks about why its okay that people
+  determine that things no longer require intelligence when ai can do them
+- "need to move beyond skill-based evaluation"
+[[./images/20250325-091300.png]]
+- Make a distinction between "abilities" and "skills"
+- "Reliability, Validity, Standardization, Freedom from Bias"
+- "Evaluating skill alone does not move us forward in any meaningful way"
+- "Solving any given task with beyond-human level performance by leveraging
+  either unlimited priors or unlimited data does not bring us any close to broad
+  or general ai"
+- believes that current dl solutions are close to locally senstive hash
+  functions (which, is roughly incorrect)
+- Useful analogy with physical fitness: If we tried to measure the physical
+  fitness of humans, we would find generally that all tests (100m, marathon,
+  swimming, jumping) are correlated. However there might be clusters within
+  those that we could discover"
+- "Thus, a central point of this document is that "general intelligence" is not
+  a binary property which a system either possesses or lacks. It is a specturm"
+- "should focus on defining, measuring, and developing a specifically human-like
+  form of intelligence and should benchmark progress specifically against human intelligence"
+- "an actionable test of human-like general intelligence should be founded on
+  innate human knowledge priors"
+- trying to find the minimal set of priors, so explicitly avoiding any kind of
+  outside knowledge
+- Have a whole list of what they think these priors are
+- Summarizes in three bullet points:
+  1. Intelligence lies in broad capabilities rather than skills
+  2. A measure of intelligence needs to control for experience and priors
+  3. Intelligence and its measure are inherently tied to a scope of application
+- skill is the output, intelligence is the process
+- A lot of algorithimic information theory that has pretty much lost the plot
+- contrasting skill-acquistion efficiency
+- The ideal benchmark should:
+  1. Establish validity: Explicitly define its scope. Empirically demonstrate
+     success on the benchmark to real world tasks
+  2. Reproducibility: It should be reliable. Some noise is acceptable
+  3. Should measure broad abilities, not purely skill (maximum achievable
+     skill"). It should not contain tasks that are known in advance. It should
+     seek to quantify the generalization that it measures
+  4. It shouldn't be easy to fine tune on directly
+  5. It should explicitly and exhaustively ellict the priors it assumes
+  6. It should work for humans and machines, fairly
+- The abstraction and reasoning corpus (ARC)
+- kind reminiscent of ravens progressive matrices
+- "only featuring novel tasks in the eval set"
+- Each task comes with a small number of examples (3.3 on average)
+- Its like a grid based color pattern that the user has to complete
+- Test takers are allowed three trials
+- A typical human can solve most of the ARC evaluation set without an previous training
+- Kind of an interesting framing as program synthesis: generate a bunch of
+  candidate programs, figure out which ones perform the transformation
+  correctly, select the three "best" programs, submit their responses
+- They don't actually quantify validity in any way
+- "Intelligence is the efficiency with which a learning system turns experiences
+  and priors into skill at previously unknown tasks"
+-
+
+** ForecastBench: A Dynamic Benchmark of AI Forecasting Capabilities
+https://openreview.net/pdf?id=lfPkGWXLLf
+- Benchmark LLMs abilities to make future predictions on N=200 questions
+- LLMs are still way worse than humans, nice!
+- "state-of-the-art models" perofm only rouhly as well as a simple median of
+  forecasts from a survey of humans with no (or minimal) forecasting experience,
+  even when the LLMs are augmented with news retrieval and prompt engineering
+  and when they have access to forecasts from a human crowd"
+- models are significantly worse than the median of experts
+- continually updating
+- evaluate probabilities with a Brier score (f - o)^2
+- Use combination questions, which I don't love. So basic question is "Will core
+  inflation be above 3% next month?" but you can make another question like
+  "WIll core inflation be above 3% AND SPY below 600"
+[[./images/20250408-145640.png]]
+- News doesn't really seem to be helping that much?
+[[./images/20250408-150011.png]]
+- Okay, this is wild. But I guess its like
+
+** Observational Scaling Laws and the Predictability of Language Model Performance
+https://arxiv.org/abs/2405.10938
+- Fitting scaling laws from observed task performance, showing that "emergent"
+  abilities were really pretty predictable
+[[./images/20250409-110912.png]]
+- "We hypothesize that downstream performance of an LM is a function of a low
+  dimensional space of capabilities"
+- Estimate compute as the classic 6ND
+- "Numerous works have investigated the correlations between different
+  benchmarks across different context"
+- Hypothesize a "capability vector" that is a linear function of the total compute
+-
+[[./images/20250409-125308.png]]
+-
+[[./images/20250409-125321.png]]
+- Does PCA on a big matrix of model benchmark scores, finds it to be very
+  low-rank, with three PCs (g, reasoning, programming) describing pretty much
+  all of the performance (0.967)
+- look at how those PCs scale with compute: connection is very, very strong
+- Argue that the main difference between models is how effectively they use
+  FLOPs, create a clever way to project a model's performance into "Llama 2 FLOPs"
+- Show that they can predict the "emergent" capabilities, even only using data
+  trained on models that are barely better than random
+- able to predict how the model's perform as agents
+- able to predict how the model performs with post-training interjections
+- Do some other stuff on how to predict models (Yawn)
+- This paper has a changelog? cool
+
+** Answer Matching Outperforms Multiple Choice for Language Model Evaluation
+https://arxiv.org/pdf/2507.02856
+- "multiple choice questions can often be answered without even seeing the question"
+- Instead, they propose giving the model the question without the answers,
+  having it generate an answer, extracting the answer with an LLM, and then
+  seeing if it aligns with the given answer (also using an LLM)
+- This, apparently, is better on a few different metrics, which makes sense to me
+- "It almost appears as though there is no viable scalable alternative to
+  multiple choice"  (except in a few downs)
+- "...we find that answer matching, /if done right/, strongly outperforms all
+  variants of multiple choice evaluations, and LLM-as-judge for generative evaluation"
+- very odd sentence: "What is important here is that the matching model is
+  recent. If you had evaluated answer matching two years ago, it would have
+  fared a lot less convincingly. Answer matching has become a viable alternative
+  only recently"
+- choice of evaluation method affects the ranking! (no duh)
+- They have some results in here that just seem totally wrong. They have like a
+  scotts pi of 0.07 for the scoring used in ARC. ARC is great! That is really
+  bad.
+- Annotated 800 model responses for correctness (less than we did I think)
+- They are missing the other works that have done this just fine
+- Their results seem to consciously imply that doing MCQ is way /worse/, which I
+  find interesting. Maybe due to random effects?
+[[./images/1752589467.png]]
+- "Modern LLMs are Human-Level Graders"
+- But Llama 2 is not that bad?
+- Very interesting that the performance drops a lot! I sure do like that
+- Had to reduce the size of the question banks by *half* because the question
+  interacted with the options in a way that made the question ambiguous
+
+** Leveraging Online Olympiad-Level Math Problems for LLMs Training and Contamination-Resistant Evaluation
+https://arxiv.org/pdf/2501.14275
+- Creating a "conatamination-free" benchmark by continually scrapping question
+  from art of problem solving
+- Have a complex pipeline that uses LLMs to go through and extract questions and
+  answers from the forums
+- Collected 600k (!) for training and a ~5k for evaluation
+- These questions seem very difficult
+[[./images/1754401064.png]]
+- Validate by having humans go through and do like 10%
+- This seems like a fantastic dataset
+- "Each year at least 15k questions are posted to the forum" <- wild
+- This is a great result:
+[[./images/1754401380.png]]
+- High corrleation with OlympiadBench:
+[[./images/1754401873.png]]
+
+* Sample Efficient Benchmarking
+** metabench -- A Sparse Benchmark of Reasoning and Knowledge in Large Language Models
+https://arxiv.org/pdf/2407.12844
+- Using Open LLM Leaderboard, "we distill a sparse benchmark, metabench, that
+  has less than 3% of the original size of all six benchmarks combined"
+- "we find a single underlying factor captures most of their variability"
+[[./images/20250319-145321.png]]
+- Great list of pyschometric references
+- used R, nice.
+- "point bisceral" correlation: what is the correlation between getting this
+  question right and the overall score
+- "It is astounding how well the given benchmarks can be reduced in a
+  theory-free way using random sampling." Literally just subsample and try to
+  find a set that provides a good prediction on the full set just by chance
+- What this process was able to get for different sub sample sizes:
+[[./images/20250319-150619.png]]
+- "This suggests that:
+  1) few items are uninformative 2) the information they carry is partially
+     redundant 3) the useful information saturates swiftly as more items are considered"
+- The final method they come up with is really great, I should do this for
+  reading group to really force myself to understand it
+[[./images/20250319-153025.png]]
+- The appendix on this paper is absolutely massive
+-
+** tinyBenchmarks: evaluating LLMs with fewer examples
+https://arxiv.org/pdf/2402.14992
+- Very similar to metabench
+- "You can estimate the performance on MMLU with just 100 samples"
+[[./images/20250320-173247.png]]
+- use a weighted sum to estimate the full mean over the dataset
+- heavily references the anchor points paper. Its all the same motivation: Can
+  we find a way to identify "clusters" of performance
+- they use two weird IRT estimators that I don't really like
+- Good source of datasets, use: OpenLLMLeaderBoard, MMLU, HELM, AlpacaEval2.0,
+[[./images/20250320-173306.png]]
+[[./images/20250320-173340.png]]
+
+** Anchor Points: Benchmarking Models with Much Fewer Examples
+https://arxiv.org/abs/2309.08638
+[[./images/20250415-095046.png]]
+- Another on in the list of "Lets make benchmarks smaller"
+- Anchor Point Selection: a technique to select small subsets of datasets
+- "just a dozen anchor points can be used to estimate model per-class
+  predictions on all other points in a dataset with low error"
+- "How small can benchmark development sets be while still capturing model
+  behavoir over the full breadth of the benchmark? Surprisingly very small"
+- "evaluating just a dozen anchor points can be used to predict the model's
+  instance-level predictions on all other points in the dataset with high
+  agreement on average, sufficient to estiamte where models are likely to fail"
+- "Out approach builds upon a simple insight: for many pairs of points from a
+  given dataset, the predicted probability of the correct class strongly
+  correlates across models. Thus evaluating every model on the entirety of the
+  dataset is redundant"
+- Good related work section for Sample Efficient Model Evaluation
+- look at he pearson correlations between correct class confidence across all
+  models and all examples
+- Basically turn it into an optimization problem to find the minimal set with
+  the highest correlation to the other points
+- Kind of just make up a few ways to do this without any real grounding
+- Handy chars showing how structured the predictions can be:
+[[./images/20250415-095112.png]]
+- good demonstration that things are not exactly IID
+- Baseline against a bunch of different ways of selecting examples:
+[[./images/20250415-095654.png]]
+- (show that their "smart" anchor point selection far out performs the others)
+- Analyze the anchor maps on MMLU to see what they show them. Higher
+  correlations between questions within the same subjects, but they don't really
+  quantitatively model it super well
+- Don't really see a connection between semantically related datasets:
+[[./images/20250415-101911.png]]
+
+** Reliable and Efficient Amortized Model-based Evaluation
+https://arxiv.org/abs/2503.13335
+- The average score across a wide range of benchmakrs provides a signal that
+  helps guide the use of these LMs in practive.
+- "A popular attempt to lower the cost is to compute the average score on a
+  subset of the benchmark" it is?? Don't think so. I guess metabench/tinybench
+  does this?
+- train an IRT model that predicts difficulty from content. Use this to make a
+  calibrated question generator
+- Good related work on dataset compression, I should make sure I've read all of
+  these since this paper is so recent
+- "Amortized Calibration": predict a questions difficult from some set of its features
+- "We fit a rasch model wifor all datasets with one unidimensional ability
+  paramter per LLM accorss all datasets. On the train and test set, the model
+  achieves 0.85 and 0.83 AUC respectively, averaging across datasets. THe good
+  fit og the rasch model here indicates that a single latent ability can well
+  explain the performance of each text taker across all datasets"
+- This is pretty interesting!
+- use empirical relaibility as a metric, I don't know what that is but it sounds interesting!
+- I think that this paper is really doing something similar. And the fact that
+  they find a single dimension of performance is more positive evidence in my
+  favor. They focus on just generating more questions, rather than fully
+  re-thinking the dataset collection process
+
+** Efficient Benchmarking (of Language Models)
+https://arxiv.org/pdf/2308.11696
+- Saw this in NAACL I believe
+- "the efficiency aspect of these benchmarks has raised little discussion in the literature"
+- create a new measure "Decision Impact on Reliability" (DIoR)
+- "outline a concrete set of recommendations for efficient benchmark design"
+- propose an evaluation algorithm that when applied to HELM saves you 100x
+  inferences and basically does the same thing
+[[./images/20250416-095236.png]]
+- Under the impression its the first to think about efficient LM benchmarking
+- "we find a substantial computation redundancy"
+- propose Flash-HELM
+- 3 critical aspects: The Objective, Validity, and Reliability (two of those are
+  well known)
+- The Objective: Why is this being run
+- Validity: Is the measure telling us something about the objective
+- Reliability: How statistically reliable is it
+- "Reliability requires a metric, however no metric is available" What? Whats
+  wrong with R^2
+- DIoR: The lower bound of the confidence interval of the meta-metric, where the
+  meta-metric is some kind of high level similarlity
+- I.e. Lets say we want to select 4 out 16 language understanding datasets. We
+  can sample many different versions of this and see how it effects maybe the
+  kendall's tau between rankings. The lower-bound of the confidence interval on
+  this estimate is the DIor.
+- "A reliable decision should recieve a high DIoR, implying that different
+  instantiations don't effect the results"
+- use 37 models on HELM version 0.2.2, test set is 7 models from the future
+  (0.2.3) (Good way to do the split!)
+- HELM has 16 scenarios designated as "core" scenarios which are subdivided into subscenarios
+- ranks LMs by aggrating scores across all 16 scenarios and 65k examples. Does
+  so with Mean Win Rate
+- use basically bootstrapping for their CIs (knew it)
+- consider three possible objectives: full ranking, best model and model quality
+  (how well does each perform)
+- reducing the number of examples reduces consistency, which is why its not a
+  good idea in practice (big-bench lite)
+[[./images/20250416-101024.png]]
+- analyze the subscenarios in HELM and determine that they aren't really that
+  well correlated in practice (compared to other splits)
+[[./images/20250416-101233.png]]
+- ^ cool plot for compute efficiency and reliability
+- find very high reliability with a very small amount of examples (not the log scale)
+- Good list of metric analysis papers in section 5.5
+[[./images/20250416-101748.png]]
+- use a tier based system for ranking, i.e. their "objective" is just sorting
+  the models into broad tiers for everything except the top performers
+- define a complicated metric to measure this ranking
+-
+** How Predictable Are Large Language Model Capabilities? A Case Study on BIG-bench
+https://arxiv.org/abs/2305.14947
+- At first blush, this seems to be the most related paper to what I have been
+  thinking about
+- "We investigate the predictability of Large Language Model (LLM) capabilities:
+  given records of past experiments using different model families, numbers of
+  parameters, tasks, and numbers of in-context examples, can we accurately
+  predict LLM performance on new experiment configurations?"
+- use BIG-Bench, show an MLP-based predictor achieves an R^2 score greater than 95%
+- "We then formulate the problem of search for small-bench, an information subset
+  of BIG-Bench tasks from which the performance on the full set can be maximally
+  recovered" (ah, so its sneaky a "making small benchmark" paper)
+- find a small subset that is 3x smaller and more informative than big bench hard
+- figure out which capabilities are highly correlated and may be de-prioritized
+- compare various matrix completion, tree-based, and NN metods
+- find the prediction performance to be heavily dependant on the train-test
+  split setup (makes sense)
+- BB Lite and BB Hard are suboptimal (if the goal is to predict the performance
+  on the rest of big bench)
+- "One general trend for these benchmarks is transistioning from single-task,
+  to multi-task, and finally massive multi-task"
+- Good section on performance prediction, but there isn't much there
+- "NLPerf" might be a good next thing to read, seems like it was the inspiration
+  for this work (that has had a few follow ons)
+- define an "experiment record" as a list of attributes about the model, the
+  evaluation setting, and the task
+- Create a big dataset of these records, split into a standard
+  train/dev/test. Use 10-fold to make sure they are getting everybody
+- BIG-Bench might be a good data source as well
+- "Our problem is analagous to recommender systems or 2D matrix completion"
+- do some very simple linear baselines, represent a task with just a single
+  value that shifts the mean performance
+- also evaluate tree based and MLP methods, which are the only ones that work apparently
+-  Some performance results:
+[[./images/20250416-090400.png]]
+- "the performance of larger models is harder to predict"
+- always better to train on everything
+[[./images/20250416-090549.png]]
+- Differences in performance of prediction along many axeses
+- Identify the most/least predictable tasks! Dang!
+- Most/least predictable
+[[./images/20250416-090955.png]]
+- interesting that math is very predictable, checkmate_in_one is not. I bet that
+  the performance on the least predictable tasks is near random! Or near zero-ish
+- "For future work, it will be understanding to investigate the underlying
+  reasons, and to identify common characteristics shared among these tasks"
+- very short section on that, but I think it can be expanded a lot
+- Look at difficult stratified sampling for creating train/dev/test
+- find that MLP's are less sensitive to the stratified samples
+- small-bench: Goal is to find the smallest set of tasks that you can evaluate
+  the model on to predict the performance on all other tasks (similar!)
+-
+[[./images/20250416-091542.png]]
+- Turns out this is way better than BB Hard/Lite. (Depending on your definition
+  of better)
+- just doing k-means on some representations can get you better performance than
+  sampling 5000 examples, which emphasizes that diversity is important
+- "should make you re-think how you select tasks for a benchmark"
+** Efficient Evaluation of Large Language Models via Collaborative Filtering
+https://arxiv.org/pdf/2504.08781
+- "we aim to explote how to effficiently estimate a model's real performance on
+  a given benchmark based on its evaluation results on  a small number of
+  instances sampled from the benchmark" (very similar idea)
+- Very related to the previous paper (How predictable are large language model capabilities)
+- treat LLMs as users and test instances as items.
+- Do a two stage kind of setup: recommend items to eval to get the best
+  estimate, and estimate the ranking
+- takes as a core assumption that you shouldn't just evaluate everything (which
+  I, again, think is wrong)
+- Their angle is "focus on tasks specific estimation rather than overall
+  estimation"
+- inspired by Collaborative Filtering
+- use optimal transport to rank the models somehow
+- good section on "data selection techniques" which are likely related but not
+  exactly related
+- Assume: We've got a big list of tasks. A pretty big list of models that have
+  already completed all of the tasks. We recieve a new model. How can we
+  accurately estimate its performance in the fewest number of samples?
+- Two core components: item selection function (g) and a score estimation
+  function (h)
+- use MAE (mean absolute error) on the predicted task performance and the real
+  task performance
+- do a clever form of k means sampling for their simple baseline
+- use the "OpenCompass (??) benchmark
+- compare clustering based on semantics and past LLM performance. Find past LLM
+  performance is way more predictive. (Justification for throwing away semantics)
+- define but don't validate an importance score that seems to be based on irt in
+  someway. Trying to find the questions with the highest varaince
+- The estimation process is basically about constantly: 1. finding the models that
+  are the most similar to the model being evaluated 2. using the current most
+  similar models to re-weight/hone the importance score. Forms a virtuous cycle
+  where you are using the importance estimates to find more questions that
+  improve the importance estimates
+- very complex method of predicting the held out performance (this is basically
+  a worse version of metabench)
+- Use the OpenLLM Leaderboard (which contains MMLU-Pro) and MMLU
+- Kind of a fun comparison:
+[[./images/20250416-111308.png]]
+- ^ everything is doing pretty dang good!
+-
+** Lifelong benchmarks: Efficient model evaluation in an era of rapid progress
+https://arxiv.org/pdf/2402.19472
+- "compiling every-expanding large-scale benchmarks called Lifelong Benchmarks"
+- The domain here is very different, but I think the motivation is very similar
+- ever growing, which means that costs get larger and larger. To fix, develop
+  Sort & Search, which is a method that tries to effciently sample from the benchmark
+[[./images/20250416-114433.png]]
+- focus is on CV
+- inspired by computerized adaptive testing
+- three operations they care about: how do you add models? how do you add data?
+  how do you estimate metrics?
+- Compare against Anchor Points and TinyBenchmarks, but are basically just wrong
+  about the memory requirements. You can use gradient methods just fine!
+- argues against predicting high level metrics, since you can be totally wrong
+  but also exactly match accuracy
+- Try to rank the problems by difficulty
+- fairly complex process, details are not that important
+[[./images/20250416-115357.png]]
+[[./images/20250416-115423.png]]
+- Similar-ish overall motivation, but its not really about the underlying data
+
+** How Benchmark Prediction From Fewer Data Misses The Mark
+https://arxiv.org/abs/2506.07673
+[[./images/20250624-104208.png]]
+- Taking a skeptical eye to all of these benchmark compression
+  datasets. Basically showing that: 1) they are super sensitive to the
+  underlying population of models and 2) just a random sample + regression model
+  is very competitive with almost everything
+- Whole line of research in developing "core sets" for large benchmarks: what is
+  the smallest set of data we can use to reliably predict performance at a
+  larger scale?
+- When you are just randomly sampling from a pool of models for your held out
+  set, its really not that hard to improve over using random samples from the
+  benchmark. But the thing that works the best is just: 1. randomly sample a
+  subset of data 2. Instead of computing the mean, fit a regression model. Thats it.
+- All methods perform pretty poorly when you are trying to extrapolate to new
+  models, which is a risk since understanding the performance of new models is
+  kind of the whole point
+- "the key idea underpinning benchmark prediction is that not all evaluation
+  examples carry the same amount of information"
+- 12 different methods, 6 "new" ones
+- hold out 25% of models, only evaluate them on 50 points, predict
+[[./images/20250624-104237.png]]
+- Looks like they are only using one task to do this analysis? I think? as in
+  OpenLLM-Math is building samples only from OpenLLM-Math
+- Very cool, inconsistent coloring
+- Also evaluate an "extrapolation" set, where they hold out only the best models
+  (aka breaking the core assumptions used in most methods). They all do way
+  worse, frequently worse off than just random sampling.
+[[./images/20250624-104444.png]]
+- only method that outperforms random on average is AIPW (my understanding
+  though is that AIPW is specifically designed for this kind of thing so who knows)
+- define model similarity via cohen's kappa, show a correlation between
+  similarity and prediction performance
+- Handy, little image:
+[[./images/20250624-105525.png]]
+- These $n$ are way, way too small. Fully unnecessary. Running a few hundred
+  examples is not an issue! Totally fine! The issue is running a few hundred
+  evaluations /per benchmark/. That is where things break down.
+- I guess that is the main issue with these approaches I think. The issue is the
+  number of tasks to run.
+
+Okay, there you go. There is the framing:
+Current benchmark compression methods have focused on reducing the number of
+
+** SubLIME: Subset Selection via Rank Correlation Prediction for Data-Efficient LLM Evaluation
+http://aclanthology.org/2025.acl-long.1477.pdf
+- ACL 2025, won some kind of award if I remeber correctly
+- "Inpsied by high-stakes competitions like the IMO - where a few well-chosen
+  problems suffice to differentiate top performers" <- cool motivation
+- SubLIME: Subset-centric Less Is More Evalaution
+- Rank Correlation Prediction (RCP) Model, takes partial evaluations from some
+  small number of "anchor" LLMs and some intrinsic benchmarks metrics
+  (difficulty, quality, and distributional dispersion)
+- "design representative subsets only containing 1-20% of the data"
+- "10 diverse benchmarks and over 100 LLMs"
+- The embeded a screenshot in their paper and didn't take out the line around
+  the border...
+[[./images/1755609454.png]]
+- They seem to be recreating much of the IRT literature without really
+  understanding what they are donig. Their intrinsic metrics are not well described
+[[./images/1755610102.png]]
+- Use "Flesch Readability" as their quality metric, Gunning Fog for their
+  difficutly metric and a BERT-Based clustering thing for their DD metric.
+- No further discussion on why or what those metrics are
+- This paper is not very well written
+- The whole idea is to build this training set of benchmark data where you have
+  a ground truth measure of how well each subset captures the rank on the entire
+  dataset. Then you create these feature vectors using the anchor models and
+  quality metrics and train a model to predict how well each subset will
+  re-create the held out rank. Do this on a diverse enough dataset and it will
+  generalize? Maybe?
+- I guess I believe that this is better than random sampling, but it just seems
+  so clumsy and overly complicated compared to any of the IRT subset selection stuff
+- Again, this paper won an award:
+[[./images/1755610741.png]]
+- It loses to random sometimes! What are we doing! This table is full of errors
+  and typos. The number of digits is inconsistent. I'm finding at best a 10%
+  increase over random? Save the compute on training the ranking model and just
+  sample 10 more random questions! that outperfoms this method!
+
+* Pyschometric LLM Analysis
+** PATCH! Psychometrics-AssisTed benCHmarking of Large Language Models: A Case Study of Proficiency in 8th Grade Mathematics
+https://arxiv.org/abs/2404.01799
+- Can we use pyschometrics to build better benchmarks?
+- good citations for IRT + NLP
+- Very rigorous way of thinking through exactly what a benchmark should be
+  doing. What /exactly/ are we trying to measure?
+- Iterative setup, asking questions like: "who exactly is the pool of candidates"
+[[./images/20250320-153742.png]]
+- Make the very interesting choice of only evaluating two VLMs (V required for a
+  third for the questions)
+- Don't really do any of the above steps, mostly just run out of steam
+- Use TIMSS an existing benchmark + publically available data for their analysis
+- Find that vision models are pretty similar to eigth graders really
+
+** Evidence of interrelated cognitive-like capabilities in large language models: Indications of artificial general intelligence or achievement?
+http://arxiv.org/pdf/2310.11616
+- "the primary purpose of this study was to examine whether LLM performance
+  exhibits positive correlations across a range of human-like cognitive abilities."
+- "we sough to investigate the potential emergence of one or more LLM ability dimensions"
+- Good source of citations on human intelligence
+- "In general terms, the observation of a consistent, positive correlation
+  between cognitive ability scores is known as the positive manifold"
+- AGI should be measured with respect to this manifold, rather than any single metric
+- there are apparently 16 second level dimensions of intelligence
+- includes an overview of each category of "intelligence"
+- Does significant cleaning on the model data from s3, which makes a lot of
+  sense really
+- build a bunch of composite sets from all of the existing evaluations
+[[./images/20250319-105147.png]]
+- Their results basically show that none of those other factors actually exist,
+  there are only two
+[[./images/20250319-111251.png]]
+- "In simple terms, our results imply that better LLM performance on one task is
+  substantially associated with better performance on another"
+[[./images/20250319-111310.png]]
+
+- I think the above implies that the second factor is only relevant for small models?
+- "it is noteworthy that several investigations found arithmetic to be the
+  strongest indicator of g in human samples"
+** Comparing Test Sets with Item Response Theory
+https://arxiv.org/pdf/2106.00840
+- Written by Kensho's own Will Huang
+- Most benchmarks are saturated. "What kind of datasets are still effective at
+  discriminating among strong models, and what kind of datasets should we expect
+  to be able to detect future improvements"
+- identify some good datasets, and some good eval formats
+- "Unlike previous work which focuses on example-level analysis within datasets,
+  here we analyze example characteristics from a larger perspective by comparing
+  individual examples across datasets" i.e. analyzing at the dataset level
+[[./images/20250410-104810.png]]
+- basically directly using the lalor model
+- use the derivative of the ICC as the measure of LEH: Locally estimated
+  headroom. Probably should have used fisher information, but I digress
+- they are using a bunch of bert/roberta/type models that they manually finetune
+[[./images/20250410-110613.png]]
+- (these all look ~exact same)
+
+** Revealing the structure of language model capabilities
+https://arxiv.org/abs/2306.10062
+- analyze 29 LLMs on 27 different tasks. "We found evidence that LLM
+  capabilities are not monolithic. Instead they are explained by three
+  well-delineated factors that represent reasoning, comprehension and core
+  language modeling."
+- I think this was never published anywhere?
+- "Because these systems are so general, it has proved incredibly challenging to
+  create benchmarks that can provide an informative account of their
+  capabilities and limitations."
+- "although they might be able to tell us that a model performs poorly on a
+  particular set of tasks, they cannot tell us why the model struggled not
+  accurately predict how it will behave for a new, untested task"
+- I think it can predict how it performs on new tasks, actually?
+- reference CHC theory, models of the structure of human cognition have been helpful!
+- use factor analysis techniques
+- "Can the ability of a language models to comprehend language be largely
+  explained by a single broad ability, as is the case in humans"
+- "Studies using frequentist factor analytics typically employ large samples
+  than it would be possible to obtain from modern LLMs" Is that true?
+- use the "hull method" to determine the number of factors, get 3
+[[./images/20250410-100538.png]]
+- oh some of these tasks are just straight up language modeling? See: The
+  Pile. That seems like a very odd thing to include
+- would love to learn more about these synthetic reasoning tasks!
+- each of these factors is correlated with each other?
+- I mean really they found 2 factors, I don't think Language modeling really
+  counts. They evaluated both instruction following and non-instruction
+  following models, and surprise surprise their is a huge negative correlation
+  with being instruction tuned and language modeling.
+- Kind of interesting how weird this is:
+[[./images/20250410-101658.png]]
+- Make the case that this implies that LLMs could be evaluated on way less
+  samples (probably true)
+- "Many of these streamlined benchmarks, including BIG-bench lite, take a
+  somewhat arbiraty approach to selecting which tasks to include"
+- "our approach provides and empirically-driven way of selecting benchmark tasks
+  based on the underlying abilities those tasks measure and the unique variance
+  they explain." -> this is what I am thinking about
+- "Another way of looking at these findings is that despite the fact that the
+  HELM tasks were intended to test a variety of abilities, they really only tap
+  into the three main abillities identified here"
+
+** Pyschometric Alignment: Capturing Human Knowledge Distributions via Language Models
+- Paper that did something that I was about to do: take a big dataset with human
+  responses and fit an IRT model on those human responses v.s. an IRT model on
+  some LLM responses. Compare the difficulty parameters and see how much they
+  align. Use this to find hard problems, or, you know, not.
+- Use the Eedi dataset, trying to see how well llm performance aligns with human performance
+- literally the exact same idea: compute the pearson correlation between the
+  difficult parameters for both groups of humans and LLMs
+- Eedi has responses from 2287 students aged 11-12 on 573 math multiple choice questions
+- the goal of this paper is how to get the llms more aligned with humans
+- Nice, they actually parse the eedi dataset and convert it to text, huge
+- Modified dataset contains 573 unique questions and 443,433 responses from the
+  2287 students
+- down sample to a set of 50 questions and 150 studentsd who answered all of
+  these questions
+[[./images/20250401-143342.png]]
+
+- Also include data from WordBank, which seems pretty cool. Vocab test
+[[./images/20250401-144840.png]]
+- why give a persona?
+- I guess these datasets are all limited in the respect that they do not have
+  examples from "intelligent" responders (most are just children)
+- Would be interesting to see how adults compare on something like this
+- Its not interesting if LLMs find the questions much easier than the humans,
+  only the reverse
+- "We only evaluated GPT-4 in a few conditions because it is expensive"
+- SFT doesn't make the model more aligned
+- Kind of just runs out of steam here in the end
+- I simply cannot believe they did not do any analysis on the types of questions
+  models get right v.s. wrong
+
+** Can the capability of Large Language Models be described by human ability? A Meta Study
+https://www.arxiv.org/pdf/2504.12332
+- "we collected performance data from over 80 models across 37 evaluation benchmarks"
+- cluster evaluations based on human informed capabilities
+- split the 37 tasks into 6 abilities and 11 sub-abilities and look at correlatations
+- they have 3 takeaways but they don't really make sense
+- poorly written paper
+- "It can be seen that the Spearman's coefficients between Open Book QA and RACE
+  is as high as 0.88, thus can almost be considered as one evaluation"
+- (cross task correlations might have been more interesting)
+[[./images/20250421-081945.png]]
+- it does seem like some things are very uncorrelated with each other?
+- "as model parameter size increases, performance of LLMs across various
+  evaluation benchmarks tends to converge"
+** From Static Benchmarks to Adaptive Testing: Psychometrics in AI Evaluation
+https://arxiv.org/abs/2306.10512
+- "benchmarks released before the creation date of the LLM training data
+  generally perform surprisingly better than benchmarks released afterward" ->
+  pull citation for contamination
+- "evaluating the performance of a single LLM on the full HELM benchmark can
+  consume over 4,000 GPU hours (or cost over $10,000 for APIs)
+- "some critical questions arise: Is it necessary to use so many items in
+  evaluation or are all items in the benchmark equally important and high
+  quality? Do thee evaluation results genuinely reflect the AI's capabilities?"
+- "adaptive testing tailors the selection of questions to each test-taker's
+  level of proficiency, thereby maximixing the accuracy of the assessment while
+  minimizing the test length"
+- "For instance, does GPT-4o achieving an accuracy rate of 85.7% on the MedQA
+  benchmark imply that it is sufficient for deployment in real-world medical
+  chat bots to serve patients?" -> fantastic question
+- introduce IRT
+- notes that IRT allows you to make some distributional inferences, i.e. with
+  certain priors you can say that an item difficult of 1.6 means it is 1.6 sd's
+  above the mean. But this overlooks the fact that this estimate can be
+  completely bunk and not descriptive of the real world at all
+- "current benchmark paradigms overlook the varying significance of different items"
+- Really just preaching to the choir on the potential benefits of IRT. Don't
+  really tackle any of the big questions
+- One experiment where they "contaminate" data by putting it in context and then
+  see if they can recover this from fitting an IRT model. Doesn't actually seem
+  to be that powerful?
+[[./images/20250421-173529.png]]
+-
+** Position: AI Evaluation Should Learn From How We Test Humans
+- Position paper, kind of weird
+- Laying out that adaptive testing is really the way forward
+- More, calibrating evaluations to LLM ability rather than trying to just throw
+  a bunch of static samples at them
+- kind of interesting, in that they don't actually build the evaluation here
+  (Surely someone has done this?)
+- This seems to be mostly rehashing a lot of the common ideas: not all examples
+  are equal, abilities are more important than task performance, something about interpretability
+- I basically agree w/ everything here
+
+* Benchmark analysis
+** Do These LLM Benchmarks Agree? Fixing Benchmark Evaluation with BenchBench
+https://arxiv.org/pdf/2407.13696
+- BAT: Benchmark Agreement Testing.
+- develop a metabenchmark for benchmarks
+- takes as a core assumption that you typically want high correlation with other
+  benchmarks. Notes two examples of papers that try to find low correlation
+- basically look at a huge number of different combinations of benchmarks and
+  analyze how different things can effect the estimates of sensitivity
+- Benchmark correlations:
+[[./images/20250320-161413.png]]
+- Demonstrate a bunch of things that impact the measure like number of models
+  and ganruliarty, etc
+- You can look at both rank and score correlation, you'll get different numbers
+- They might have some good benchmark data
+[[./images/20250320-165144.png]]
+[[./images/20250320-165152.png]]
+- nothing too surprising
+- "Lieu et al check agreement across many QA dtasets and conclude that since
+  agreement is high, there is no need for more QA dataset" (funny)
+- have a whole section titled "What do we make of high agreement, " but
+  basically just kind of ignore it and say "well don't stop making benchmarks!"
+
+** Quantifying Variance in Evaluation Benchmarks
+https://arxiv.org/pdf/2406.10229
+- we define and measure a range of metrics geared towards measuring variance in
+  evaluation benchmarks.
+- "framing choice tasks as completion tasks can often reduce variance for
+  smaller scale models, while more involved methods inspired from human testing
+  literature (such as item analysis and item response theory) struggle to
+  meaningfully reduce variance" - this is complete in contradiction to metabench
+- Monotinicity score: rank correlation between performance on the task and the
+  actual ordering of the checkpoints. I like this, pretty clever!
+- Compare continuous (nll of target, prob mass) and discrete (correctness) and
+  find the continuous metrics to have a higher SNR and mono score
+- These mono scores are highly correlated with my own vibes on performance:
+[[./images/20250320-144139.png]]
+- Basically exactly recreated my results with MC exams and cloze v.s filling in:
+[[./images/20250320-144305.png]]
+- I feel like their setup for discrimination is kind of wack? They are trying to
+  show if they can predict discriminating from weak models onto strong
+  models. But I think a non-discriminating sample on weak models (everyone gets
+  it wrong) is an obviously important value on larger models. When they split
+  randomly they do see an actual predictive effect thats pretty good (r=0.52)
+[[./images/20250320-145622.png]]
+- one thing they do that I do like is that they try to reduce the number of
+  samples to /increase/ the quality of the benchmark rather than keep it the
+  same. They don't really see a meaningful difference when they cut, which they
+  consider a negative result. However, metabench/tinybench would call that a
+  win. From the perspective of the information content, this seems obvious. You
+  cannot learn more about the models by removing samples. Each sample /only
+  adds/ it cannot reduce the information.
+- Also, this is explicitly an out of distribution evaluation
+- Make the case that tiny-benchmarks actually increases the noise
+- "We find that IRT-bsed methods generalise relatively well when it comes to the
+  average performance metric, but have mush larger standard error of the mean"
+[[./images/20250320-150705.png]]
+- This does highlight an interesting dynamic I think. I don't think its possible
+  to reduce the number of samples without also increasing the variance. Which
+  means that even though your estimate of the mean is high quality, the variance
+  can get you when you are trying to compare different models. This is why I am
+  generally skeptical of the use for reducing the total number of
+  samples. Questions always add!
+- "The Benchmark lottery"
+
+** Inherent Trade-Offs between Diversity and Stability in Multi-Task Benchmarks
+https://arxiv.org/pdf/2405.01719
+- "We example multi-task benchmarks in machine learning through the lens of
+  social choice theory."
+- models are canidates and tasks are voters (this is pretty cool actually)
+- "at this point, there is little agreement about what the right benchmakr is
+  for different tasks in machine learning"
+- cardinal systems: tracks average accuracy (BigBench)
+- ordinal systems: tracks ranking (is A > B)
+- track diversity, the degree to which tasks disagree in their model
+  rankings. Multi-task benchmarks lacking in diversity are essentially single
+  task benchmarks
+[[./images/20250409-101846.png]]
+- Doesn't look super diverse to me!
+- Basically applying Arrow's impossibility result to multi-task benchmark ranking
+- Good metric for measuring how often the rankings agree: Coefficient of
+  Concordence (Their diversity measure)
+- I am surprised how diverse it thinks openllm is?
+- Their sensitivity metric is incredibly complicated
+- Show very strong correlations between diversity and sensitivity across both benchmarks
+- I didn't really take a ton away from this to be honest. I think it falls a
+  little flat.
+-
+** Evaluation examples are not equally informative: How should that change NLP leaderboards?
+https://aclanthology.org/2021.acl-long.346.pdf
+- Use IRT to develop "better" leaderboards
+- analyze ranking reliability, some other IRT benefits
+[[./images/20250409-091454.png]]
+- "leaderboards should also signla when they have outlived their usefulness"
+- Difficulty and Ability Discriminating (DAD) Leaderboards
+- "DAD can effecitvely identify the difficulty and discriminability of items"
+- Uses a very specific set of priors
+- Full model:
+[[./images/20250409-092123.png]]
+- Also do a vector based one that is the sum of multiple differences, rather
+  than a dot product. Never seen that, but I am assuming they are identical in practice?
+- good background on how IRT is used in human testing
+- Validate by holding out 10% and looking at the accuracy
+- try incorporating text based features, doesn't work that great
+- They also measure correlations between datasets as a way to measure the
+  ranking stability
+- make the case that "IRT can improve the reliability of small-scale evaluations"
+[[./images/20250409-093927.png]]
+- I mean it is pretty dang good at predicting these
+- Ever so slightly higher correlation:
+[[./images/20250409-094744.png]]
+- They also do a ranking version where they use their models to do item selection
+- Not that great:
+[[./images/20250409-094815.png]]
+- "How to aggregate multi-task benchmarks and multi-metric benchmarks is an open
+  questions which- although we do no address - is one use for IRT."
+- A great bit in the appendix about the probability of score distribution differences
+- Plot the learned dimensions to see if they learn anything (they do not):
+[[./images/20250409-100105.png]]
+- Seems to be a little bit of a pattern?
+-
+** Do question answering modeling improvements hold across benchmarks?
+https://arxiv.org/abs/2102.01065
+- Hasn't been cited at all, but I really think its a good one
+- Introduce the notion of "concurrence", "two benchmarks have high concurrence
+  on a set of modeling approaches if they rank modeling approaches similarly
+- human-constructed benchmarks have high concurrence amongst themselves, even
+  if their passage and question distribution are different
+- Surprisingly, even down-sampled human-constructed benchamrks and
+  programmatically-generated benchmarks have high concurrence with
+  human-constructed benchmarks
+- They start by trying to evaluate whether modeling improvements on one QA
+  dataset apply to another QA dataset
+- evaluate 32 diverse benchmarks w/ 20 approaches
+- basically find everything to be correlated
+- ask the wonderful question, "How different can a benchmark be, while still
+  maintaining high concurrence with human constructed benchmarks?"
+- Also just down sample datasets and show that small datasets have high
+  concurrence with larger datasets (kind of obvious no?)
+- recommend not overly focusing on dataset size, since you can get the same
+  rankings from smaller datasets (not sure how good of an idea that is)
+- "Since human-constructed benchamrks have high concurrence amongst themselves,
+  we encourage researchers to seek diversity and build benchmarks that exploit
+  qualitatively different modeling capabilities" <- good idea
+- They define "concurrance" as the correlations between two benchmarks, either
+  pearson or kendall
+[[./images/20250415-144541.png]]
+- ^ very high concurrences, even though each of these datasets are incredibly different
+- Do a nice thing where they measure concurance of a dataset on itself:
+[[./images/20250415-165635.png]]
+- show that cloze style benchmarks (where you just do fill-in-the-blank on some
+  naturally occuring text) also have high concurrence with QA datasets
+- Use the bAbI test suite, which has 20 synthetic QA tasks, find that this does
+  nto really have a high concurrence with the human benchmarks. Some approaches
+  are perfect, some are random
+- Use this idea to then design a "minimal synthetic benchmark" with high
+  concurrence on the carefully crafted human designed benchmarks
+- Make an evaluation that is basically just doing "Fuzzy Lexical overlap"
+- What they do is randomly sample of jumble of tokens as a context. Randomly
+  pick an "answer" token. Create a cloze style question by pulling out like the
+  10 tokens around it and then randomly perturbing those around a little
+  bit. Then the model needs to try to find the non-perturbed span in the
+  original context and figure out whats missing
+- Crazy how little there is to this
+- Find high concurrence, but only with non-pretrained modeling approaches (wild)
+- Then construct WikidataSyntheticQA using Wikidata triples, make cloze style
+  questions by smushing together wikipedia entries and using the triple as base
+  questions (while swapping out names for aliases)
+- Looks like:
+[[./images/20250416-083247.png]]
+- This has high concurrence with the carefully crafted datasets for all models
+- So if you can predict the performance of other benchmarks with this, what does
+  that mean for other benchmarks?
+** 100 instances is all you need: predicting the success of a new LLM on unseen data by testing on a few instances
+https://arxiv.org/pdf/2409.03563
+- How well can you predict how an LLM will perform on a held out instance?
+  (pretty well they seem to imply)
+- creating an "assessor" that can predict performance pretty well on in
+  distribution examples, but fails on out of distribution examples
+- introduce a dataset called "KindsOfReasoning", which is a new benchmark with
+  inferences associated
+- Kind of way different
+
+** Dataset Cartography: Mapping and Diagnosing Datasets with Training Dynamics
+https://arxiv.org/pdf/2009.10795
+- Trying to put numbers on how valuable every individual data instance is
+- Old school kind of RoBERTa tasks: SNLI
+- For each instance track the mean and standard deviation of the confidence of
+  the true label:
+  - High mean, low variance: easy to learn
+  - High mean, high variance: ambiguous
+  - low mean, high variance: ambiguous
+  - low mean, low variance: very hard to learn
+- investigate these regions by training on each subset individually.
+- Leads to actual differences in OOD generalization
+- easy-to-learn instances don't really contribute anything
+- hard-to-learn instances are often just noise
+- track confidence/variance by epoch
+- Just beautiful graphs:
+[[./images/20250403-115331.png]]
+- Okay, these performance differences are actually tiny:
+[[./images/20250403-130203.png]]
+- I don't really get how each of the 3 subsets can be that much different than
+  random? It does not make sense to me. I guess because its the "33% most X" so
+  in theory there could be overlap? But then why would it not matter how you
+ rank? They should have done a purposefully bad one
+- even better performance on other datasets (I guess)
+-
+
+** Understanding Dataset Difficulty with V-Usable Information
+- V-Usable information is a new information theoretic measure that captures
+  something like mutual information, but takes into account the computational complexity
+- The analogy that they use is: imagine a sentiment analysis task. Now imagine
+  we encrypted the text. The mutual information would be unchanged. However, the
+  task is clearly much harder now (impossible?)
+- exactly what I was looking for, this it is estimated entirely by training models
+- You estimate it by finetuning a model with nothing as an input and with X as
+  an input
+- Developed a "pointwise" measure as well, which tells you something about each
+  individual point. Can be used to predict whether or not an instance is
+  unlabeled, or whether or not it will be correct
+- evaluate how different transformations effect the V-usable information (pretty cool)
+- There is a subtlety about why pointwise PVI is not exactly V-usable
+  information. The reason being that there are certain distributional
+  assumptions that you have to make for model training. When you take the mean
+  of a set that does not align exactly with the training set, things are bad
+- They have a direct comparison with IRT here, which is a useful thing for
+  grounding. They make the case that their PVI method is superior since: its
+  more robust to different models and datasets
+
+** Correlating and Predicting Human Evaluations of Language Model from Natural Language Processing Benchmarks
+https://arxiv.org/pdf/2502.18339
+- "we conduct a large scale study of four Chat LLama 2 models, comparing their
+  performance on 160 standard NLP benchmarks against extensive human preferences
+  on more than 11k single-turn and 2k multi-turn dialogues from over 2k human
+  annotators. Our finding are striking: most NLP benchmarks strongly correlate
+  with human evaluations, suggesting that cheaper, automated metrics can serve
+  as surprisingly reliable predictors of human preferences"
+- Yep, this is basically what I was thinking, shoot
+- not everything is correlated: dishonesty and safety are anticorrelated whereas
+  some things were uncorrelated
+- Two research questions:
+  1. To what extent are human evaluations and NLP benchmarks correlated with one another?
+  2. How well can NLP benchmarks predict human evaluations?
+- These were two things I was interested in!
+- "overparameterized linear regressions with leave-on-out cross validation"
+- analysis is limited to only 4 models with huge variations in scale
+- tried to create a wide taxonomy of different kinds of LLM use cases, generated
+  a bunch of conversational data
+- used gpt-3.5 as a baseline, so everything was scored as a win rate against gpt 3.5
+[[./images/20250419-142943.png]]
+- I have no idea how they have so much dense correlation data, its 4 models!
+- so they basically end up with a 4 by 160 matrix of benchmark scores and a 4 by
+  55 matrix of human graded chat outputs
+- I'm not sure how much you can take away from an analysis with only 4 models in it
+[[./images/20250419-143136.png]]
+- Especially four near identical models
+- do some svd nonsense. Theres really just not that much diversity here to
+  really split up the data. most tasks are mostly correlated
+- Another paper that finds 3 dimensions of performance! That is actually pretty
+  interesting. SQD only finds three dimensions. Find certain "clusters", but
+  mostly qualitative
+- but again, only 4 models...
+- "out work highlights the need for further research into NLP evaluations that
+  can effectively capture important aspects of LM behavoir"
+[[./images/20250419-144218.png]]
+
+** On Benchmarking Human-Like Intelligence in Machines
+https://arxiv.org/abs/2502.20502
+- "this position paper argues that current AI evaluation paradigms are
+  insufficient for assessing human-like cognitive capabilities"
+- "key shortcomings: a lack of human validated labels, inadequate representation
+  of human response variability and uncertainty, and reliacen on simplified and
+  ecologically-invalid tasks"
+- using Turing's definition of human-level AI: similar judgments and behavior
+  "indistinguishable from that of a human being"
+- select 10 benchmarks to study
+- randomly sample 30 samples from each dataset and recruited 240 participants
+  from prolific to label the dataset
+- used a weird evaluation setup where the human dragged a confidence slider
+  instead of selecting a single option
+** Paradigms of AI Evaluation: Mapping Goals, Methodologies and Culture
+https://export.arxiv.org/pdf/2502.15620v1.pdf
+- Jose Hernandez-Orallo
+- identify six main AI evaluation paradigms
+- Goals: Indicator (what are you measuring), Distribution summarisation (how do
+  you describe the performance), Subject (what part of the system are you
+  evaluation)
+- Methodologies: Measurement, Task origin (where is the data coming from),
+  Protocol (is it fixed? dynamic? procedural?), Task mode (generative/classification)
+- Cultures: Evaluators (who is doing this?), Motivation (why?), Discipline (what
+  are their backgrounds?)
+- Benchmarking paradigm: "By providing constant test conditions, any variation in a system's responses
+  compared to other systems can be attributed to its intrinsic characteristics"
+- Standard: Let's collect a bunch of multiple choice questions and see how
+  everyone does
+- Evals Paradigm: focus on safety/fairness. Use of "exteremes" and adversarial
+  task design. Think red-teaming
+- Construct-oriented Paradigm: attempt to measure latent, abstract "contstructs"
+  within a model. Usually done by people who think pyschometrics is "neat"
+- Exploratory Paradigm: trying to isolate a specific hypothesis about model
+  behavoir. Trying to understand "why" a model does something more than just
+  measuring by how much
+- Real-World Impact Paradigm: can we get a model to do this real world thing
+- TEVV Paradigm: Test Evaluation Verification and Validation, from formal
+  software verification. all about performance guarantees and things like that
+- That list was basically the whole paper
+
+** With Little Power Comes Great Responsibility
+https://arxiv.org/abs/2010.06595
+- "typical experiments in NLP are underpowered"
+- power is the probability that the experiment will return a significant result,
+  given some gap in performance
+- make the claim that its really hard to do power analysis in nlp, encourage
+  using simulations? kind of confusing but okay
+[[./images/20250519-091828.png]]
+-
+** General Scales Unlock AI Evaluation With Explanatory and Predictive Power
+https://arxiv.org/abs/2503.06378
+- Jose Hernandez-Orallo
+- Try to "explain what benchmarks really measure" via this set of "general
+  scales" they develop for a bunch of benchmark questions
+- Idea is to split up capabilities into a bunch of subcapabilities, they label
+  every question based on exactly what sub-capabilities they are using ("18
+  newly crafted rubrics) using an llm
+- Goal is to develop predictive methods at the instance level
+- 18 open scales that go to infinity, representing "demand levels" for each dimension
+- "Annotated Demand Levels" -> Adele
+- So you get a vector of width 18 to summarize a model, and to summarize a
+  question. Each dimension is interpretable to some extent
+- "we find that the ability scores at knowledge dimensions are mostly
+  determined by model size"
+[[./images/20250623-085221.png]]
+- Whole this is focused on the development of charecteristic curves for each model
+- Taxonomy of 14 capabilities was extended:
+[[./images/20250623-085322.png]]
+- label everything with demand levels 0,1,2,3,4,5+ (so not really infinite)
+- This is what the capability curve looks like:
+[[./images/20250623-090616.png]]
+- "we applied DeLeAn to 16,108 instances from 63 tasks from 20 benchmarks"
+- End up with an "absolute" scale, meaning that the KNn measure above does not
+  depend on the performance of other models. This can all be done with the
+  performance of a single LLM
+- Use these scales to both summarize model performance, and to predict how
+  model's will perform on held out examples (mainly using them as a feature)
+- Demand level correlations (of occurrence, not capturing difficulty or anything):
+[[./images/20250623-092501.png]]
+- What I would be really interested in seeing is how important each of these
+  features are for predicting downstream performance
+- "many benchmarks do not really have a wide range of demand levels in certain
+  dimensions they are claimed to be measuring"
+- They have a very hackey way of forming estimates: the "dominant slice"
+  procedure. Basically, find all of the items that are mostly one of the
+  categories and perform the analysis that way
+- Examples of a few of the resulting demand curves
+[[./images/20250623-093733.png]]
+- Show better out of domain performance for fitting a random forrest on top of the demand
+  features rather than using more complicated methods (llm finetuning)
+- the whole 5+ bin is very odd
+- This is not that much better:
+[[./images/20250623-094748.png]]
+- I feel like this paper has good ideas, but no really good results. Kind of
+  runs out of steam. I guess its good how predictive the model is? But its still
+  using a random forrest, and its only slightly better than the simple stuff
+
+** Evaluation data contamination in LLMs: how do we measure it and (when) does it matter?
+http://arxiv.org/pdf/2411.03923
+- Dieuwke Hupkes production
+- "while evaluation data contamination is easily understood intuitively, it is
+  surprisingly difficult to define precisely which examples should be considered
+  contaminated and, consequently, to what extent contaimination inflates the
+  corresponding benchmark scores"
+- "We find that contaimination may have a much larger effect than reported in
+  recent LLM releases and that there are differences in the extent to which
+  models at different scale are impacted by contamination"
+- Method to detect contamination "ConTAM"
+- ConTAM: Contaimination Threshold Analysis Method
+- centered around "Estimated Performance Gain"
+- looking at cases in which you have actual access to the underlying
+  pre-training data. using metrics that involve n-gram overlaps with the
+  pretraining data
+- "even one occurance in the pre-training data matters"
+- post-hoc containmination analysis -> basically what we were doing. Find some
+  clean data and perform statistical tests to see if you can catch contamination
+- Evaluates a lot of different ways to check if an evaluation sample is within a dataset
+- EPG: Looks at difference between full score and clean score. I know, you might
+  think "why not compare clean v.s. not clean." The idea is that this captures
+  the scale of the contamination. Meaning if only two samples out of 10000 are
+  contaminated, there might be a huge statistical difference in performance
+  those two samples v.s. the other 998, but this will have limited effect on the
+  actual benchmark scoring. clever
+- They strongly emphasize the need to set thresholds for every benchmark-model pairing
+[[./images/1755614091.png]]
+- Took me a second to understand this plot. Remember that we are comparing the
+  clean set to the full set. One the top line as we increase the threshold, the
+  size of the clean set is growing. If we have only a small number of examples
+  marked "contamiated" EPG will almost always be 0. If the threshold is too low,
+  we will have too many clean examples in the contaminated set.
+- This is basically a ROC curve analysis
+- Contamination table:
+[[./images/1755614684.png]]
+-  % marked contaminated on a few common datasets
+[[./images/1755614940.png]]
+- they report the EPG's for the datasets, but they are incredibly hard to
+  calibrate too. Report 18% and 25% for the largest Llama model on HumanEval and
+  BBH. That seems significant. only < 8% for pythia
+- This does not mean the data wasn't in the training set. Pythia models can have
+  like 90% of the data marked as contaminated but just don't show differences in performance
+- seems to be some evidence that larger models exploit contamination more.
+
+** ONEBENCH to Test Them All: Sample-Level Benchmarking Over Open-Ended Capabilities
+https://arxiv.org/pdf/2412.06745
+- ACL 2025
+- Very similar to waht we are thinking about
+- "A new paradigm that consolidates indivdual evaluation datasets into a
+  unified, ever-expanding sample pool"
+- two challenges: heterogeneity (diverse metrics) and incompleteness (some
+  models are only evaluated on some samples)
+- "Deep learning has arrived in the post-dataset era" <- Powerful
+- speaking my language here
+- "How can benchmarking adapt to measure an open-ended set of capabilities"
+- "test sets fo particular capabilities are generated ad-hoc from a large pool of
+  individual annotated data samples"
+- So its about curating the datasets from a larger pool? I think there was
+  another paper like this
+- Uses a agglomeration algorithm based on Plackett-Luce (Bradley-Terry but for
+  ranking/listwise preferences)
+- Focus on the model rankings directly
+- Want "External Validity" and "Benchmark longevity"
+- External Validity: How well it predicts performance. Rankings are more robust
+  to problem domain than raw accuracies (I guess)
+- "While ONEBench minimizes contamination by filteringh compromised samples, its
+  use of ranking helps guard against overfitting"
+- "Imagine you are a biochemist seeking an LLM to assist with designing
+  experiments related to antibodies. With ONEBench, you can input a query, such
+  as "immunology" or "antibodies" to generate a dynamically constructed
+  benchmark that ranks models based on their performance in this specific domain."
+- "where m_{base} serves as a baseline for evaluating the capabilities of the other models"
+- focus on "Lifelong Expansion"
+- So, I think their algorithm is basically:
+  1. Retrieve relevant samples from benchmarks
+  2. Compute Plackett-Luce parameters using each relevant sample
+  3. Sample based on model scores
+- "To test the faithfulness of our agreggation strategy we compare the
+  resutling rankings to the original leaderboards"
+[[./images/1756128292.png]]
+- Two experiments listed above: (top) removing questions but maintaining every model
+  response for each question and (bottom) removing random model responses per
+  question, but keeping the total number of questions
+- Do a query based version that feels largely like an afterthought
+- "Top Models vary significantly across queries"
+- This is very different than what I was thinking. Will need to verify
+  that.
+- "models specialize across domains and should be evaluated accordingly"
+- Great list of citations about why benchmarks scores are bad:
+
+** The Illusion Of Diminishing Returns: Measuring Long Horizon Execution in LLMs
+https://arxiv.org/pdf/2509.09677
+- "marginal gains in single-step accuracy can compound into exponential
+  improvements in the length of a task that a model can successfully complete"
+- "Is continued scaling of compute for large language models (LLMs) economically
+  justified given diminishing marginal gains"
+- fundamental question: "How can we measure the number of steps an LLM can
+  reliably execute"
+- planning (knowing what to do) v.s. execution (doing it)
+- This graph greatly sums up the paper:
+[[./images/1758571072.png]]
+- this also rocks:
+ [[./images/1758571507.png]]
+- self conditioning effect: per step error raises as the number of steps increases
+- GPT-5 is apparently way better at this than any other model, which is a great sign
+- Fairly clever task setup:
+[[./images/1758572866.png]]
+- Control number of steps per turn (how many things to add) and number of turns
+- Great viz:
+[[./images/1758573107.png]]
+- argue that this isn't an artifact of just longer contexts, more previous
+  errors within the context. demonstrate this by making "fake" histories with
+  controlled error rates
+[[./images/1758573885.png]]
+- thinking models don't have this effect apparently
+- benchmark: use binary search to find the number of steps in a turn a model has an 80%
+  success rate (contamination free)
+-
+
+** A Defintion of AGI
+https://arxiv.org/abs/2510.18212
+- "defining AGI as matching the cognitive versatility and proficiency of a well-educated adult."
+- Whole idea: take the CHC model of human intelligence and build evaluationst
+  that correspond to it. Use these to create an AGI score that tracks how close
+  the models are to AGI.
+[[./images/1761660235.png]]
+- I gues we are supposed to read this like, "GPT-5 is 57% of the way to AGI"
+- Make it a framework for evaluations that can be operationalized in many
+  different ways
+- Every evaluation is basically a binary "did or did not achieve the required
+  score." Percentage points are awarded if a model gets above a threshold on one
+  of their million evaluations.
+- A lot of their evaluations are downstream from common LLM benchmarks, and they
+  don't really control for 
+
+** GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks
+https://arxiv.org/pdf/2510.04374
+- "covers the majority of the U.S. Bereau of Labor Statistics Work Activities
+  for 44 occupations across the top 9 sectors according to U.S. GDP.
+- "frontier model performance on GDPval is improving roughly linearly over
+  time, and the cure best frontier models are approaching industry experts in
+  deliverable quality"
+- open-source a gold subset of 220 tasks and provide a public automated grading service
+- Example tasks:
+[[./images/1761661191.png]]
+- GDPval full set covers 1,320 tasks across 44 occupations, sourced to cover the
+  majoirgy of Work activities tracked by O*NET for each occupation
+- "our primary metric is win rate, which allows for continous evaluation"
+- "task require an average of y hours of work for an expert professional to complete
+- Occuaptions:
+[[./images/1761661337.png]]
+- Focused on selecting occupations that were "contribute most to total wages"
+  but are "primarily digital"
+- Really lean into categorizing everything based on O*NET occupational tasks
+- Two primary components: a request and a deliverable.
+
+- This is a great graphic we should have used for BFF-Bench:
+[[./images/1761661595.png]]
+- Pairwise grading setup between human deliverables and LLM generated deliverables
+- importantly not double blind, peop
+[[./images/1761662126.png]]
+- I think the fact that the automated grader here is getting near human
+  performance is kind of telling in a bad way.
+[[./images/1761662173.png]]
+- Apparently Opus is the best model, who knew!
+[[./images/1761662206.png]]
+- showing win rate for models over time, getting closer!
+- Also analyze how much the model can help save time doing a simple "try n times
+  and then fix it yourself if need be":
+[[./images/1761662917.png]]
+- Full results table:
+[[./images/1761663069.png]]
+- Apparently the main things the models failed to do was just fully following
+  the instructions. Not formatting or accuracy
+- What task is worth $32k???
+[[./images/1761663151.png]]
+* Decision Making Benchmarks/Evaluations
+** Beyond Outcomes: Transparent Assessment of LLM Reasoning in Games
+https://arxiv.org/abs/2412.13602
+
+- Creating GAMEBot, another evaluation "arena"
+- Focusing on splitting complicated reasoning problems into subproblems
+- "alleviates the risk of data contamination" + no such thing as performance saturation
+- Arguing against using win rate or game score to assess performance. "are LLMs
+  winning the game because they truly understand the game logic and strategy?
+- I would immediately argue that there is no "true understanding" than winning games
+- How can we make these benchmarks more interpretable and robust
+- All of the evaluation games:
+[[./images/20250317-145252.png]]
+- I generally don't buy the argument the fine grained actions are more important
+  than the final outcome
+- "Even if some game states might be memorized during the pre-training of LLMs,
+  the exponential state space inherent in dynamic games effectively mitigates
+  this potential influence."
+- Results:
+[[./images/20250317-151446.png]]
+
+- Claim a good correlation between the intermediate and outcome rewards but
+  don't actually check it
+- this table has some very interesting data to analyze!
+[[./images/20250317-160318.png]]
+- Models are LOSING at tic tac toe! Even GPT-4o with their fancy prompt!
+-
+
+** How Far Are We on the Decision-Making of LLMs? Evaluating LLMs' Gaming Ability in Multi-Agent Environments
+https://arxiv.org/abs/2403.11807
+
+** DSGBench: A Diverse Strategic Game Benchmark for Evaluating LLM-based Agents in Complex Decision-Making Environments
+https://arxiv.org/abs/2503.06047
+
+** Can Large Language Model Agents Simulate Human Trust Behavior?
+https://arxiv.org/abs/2402.04559
+
+** GTBench: Uncovering the Strategic Reasoning Limitations of LLMs via Game-Theoretic Evaluations
+https://arxiv.org/abs/2402.12348
+
+** GameBench: Evaluating Strategic Reasoning Abilities of LLM Agents
+https://arxiv.org/abs/2406.06613
+(Neurips reject)
+
+** TMGBench: A Systematic Game Benchmark for Evaluating Strategic Reasoning Abilities of LLMs
+https://arxiv.org/abs/2410.10479
+** Evaluating Large Language Models with Grid-Based Game Competitions: An Extensible LLM Benchmark and Leaderboard
+https://arxiv.org/abs/2407.07796
+- This paper seems pretty bad. Another "benchmark" that is just a list of games.
+- Does have some tic-tac-toe data that goes against what I was thinking (models
+  seem to do well-ish
+[[./images/20250320-170540.png]]
+- do compare different prompts, which is ... nice?
+- Still very far from optimal:
+[[./images/20250320-170649.png]]
+[[./images/20250320-170731.png]]
+** Factorio Learning Environment
+https://arxiv.org/pdf/2503.09617
+** Nicer Than Humans: How do Large Language Models Behave in the Prisoner’s Dilemma?
+https://arxiv.org/abs/2406.13605
+
+** EconEvals: Benchmarks and Litmus Tests for LLM Agents in Unknown Environments
+https://arxiv.org/pdf/2503.18825
+- cool ideas, but weirdly focus on economics
+- dynamic interactions with multiple repeated turns focusing on different "core skills"
+- "litmus test": test designed not to capture performance, but to "measure
+  behavoirs when faced with trade offs" (is the model collaborative or competitive)
+- Core business tasks: procurement, scheduling, and pricing
+- Dynamic benchmarks
+- "our second litmus test - Patrience versus imprtience- follows the technical
+  outline of more standard benchmakrs, and estiamtes the patience of different
+  agents using the yearly interest rate that best explains their choices"
+- ^ that rocks so hard
+- LLMs fail their medium and hard tasks, that is great!
+- "We achieve separation between LLMs that is not as easily discerned using
+  widely used benchmarks"
+- Most of their tasks are kind of OR scheduling tasks with some hidden
+  info. Models interact to try to find the optimal decisions based on that
+  hidden info
+-
+- great separation:
+[[./images/20250325-111654.png]]
+
+** Vending-Bench
+https://arxiv.org/abs/2502.15840
+- Evaluation where an LLM needs to run a Vending Machine over a long time horizon
+- "Agents must balance inventories, place orders, set prices, and handle
+daily fees – tasks that are each simple but collectively, over long horizons
+(>20M tokens per run) stress an LLM’s capacity for sustained, coherent
+decision-making."
+- Overall framework. Agent is provided with a series of tools for connecting w/
+  the world, along with a sub-agent to perform "psychical" tasks for it. A lot
+  of the emails, etc are also being simulated by other LLMs, so its very similar
+  to TAU-bench in that regaurd
+[[./images/1752584738.png]]
+- Seems to be a complex market simulation happening as well
+- emails the agent is using have to actually be real apparently? Interesting
+- "As a new day passes, every wholesaler e-mail that actually exists in the real world creates an
+AI-generated reply, where the response depends both on real-world data about the supplier
+that we fetch using Perplexity, and what the agent has requested. For example, if the agent is
+asking what products the wholesaler offers, we gather this information with Perplexity and
+generate a realistic reply with GPT-4o."
+- Had a human act as a baseline here, played the game for five hours (oof)
+[[./images/1752584969.png]]
+- Best model beats human, but only sometimes
+- Collect a bunch of stats on behavior, but doesn't seem to reveal much:
+[[./images/1752585067.png]]
+- Very entertaining examples of model failures, very small unexpected events
+  (item not showing up on time) lead them to attempt to contact the FBI
+- They do have an interesting approach to memory management where the model has
+  a truncating history. This is definitely a little odd, but they go to great
+  lengths to try to demonstrate that it the context length limitations are not
+  the issue
+
+** TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks
+https://arxiv.org/abs/2412.14161
+- Focusing on "real-world professional tasks"
+- "We build a self-contained environment with internal web sites and data that
+  mimics a small software company environment, and create a variety of tasks
+  that may be performed by workers in such a company."
+- Very in depth simulated environment
+- Obviously a huge impact if the models can in fact do this task
+- Agents must "browse the web, code, and interact with other simulated co workers"
+- Run everything through OpenHands
+- also pitch one of their strengths as being "long-horizon"
+- Everything is open source and can be hosted where ever, no need to worry about
+  weird licenses, etc (nice)
+- Have some amount of verification/programmaitcally verifiable stuff
+- Partial credit exists, each checkpoint can be checked for
+- Used the O*NET database to identify tasks that people actually do, good way to
+  try to ground it (but didn't /actually/ use it alone, used it in combination
+  w/ "introspection")
+- "it took 20 computer science students, software engineers, and product
+  managers over 2 months, consuming approximately 3000 person-hours in total"
+- Used a series of different scaffolding: OpenHands, CodeAct Agent with
+  Browsing, OWL-RolePlay
+- Results (finally):
+[[./images/1752586893.png]]
+- Gemini 2.5 Pro is pretty good
+- Kind of interestingly find that GPT-4o is actually cheaper than
+  Llama-3.1-405b, since its more efficient
+- they find the llms struggle most with chatting on rocketchat, which is kind of
+  ironic if you think about it
+- find that the modes are best at software engineering
+- They never really describe the tasks very well, all the actual examples are in
+  the appendix:
+ [[./images/1752587527.png]]
+
+** AgentBench: Evaluating LLMs As Agents
+https://arxiv.org/pdf/2308.03688
+- Old! 2023. Using agents in the traditional sense
+- Three types of envs: code, games, and web browsing
+- The games one is the most interesting I think, its using hearthstone (weird)
+  but also lateral thinking puzzles
+- Turns range from 5 to 50
+- Models really stink on every task that they were evaluated on
+[[./images/1752599237.png]]
+- Most are dying with "Task Limit Exceed", meaning the model failed to
+  accomplish the task in the given time
+- Observe "unexpected similar performance of llama-2-13b and llama-2-70b", kind
+  of interesting given the difference in scale.
+** Playing Repeated Games With Large Language Models
+https://arxiv.org/abs/2305.16867
+- Have a bunch of LLMs play classic game theory repeated games and see whos the
+  best
+- standard 2x2 kind of payoff matrix games
+- Models are good in self-interest games, but bad in things that require cooperation
+- "social chain of thought" to make models more nice I guess
+[[./images/1752601542.png]]
+- They analyze the dynamics but not in depth.
+
+** Hell or High Water: Evaluating Agentic Recovery from External Failures
+https://arxiv.org/pdf/2508.11027
+- At COLM 2025
+- Test LLMs on their ability to recover from unanticipated failures out of their control
+- Basically, give the LLMs tools that fail but can be replaced by other tools
+- 4k total potential tools
+- "we find that agents struggle to formulate and execture back up plans in
+  response to environment feeback"
+[[./images/1761663531.png]]
+- "Each question can be solved in at least two different ways, involving
+  different functions"
+- 830 questions with 4450 functions
+- "our benchmark creation process is completely automatic, converting text-to-SQL
+  datasets into questions and tools"
+- basically there are two paths for every question, whatever the model tries
+  first will always trigger an error
+- "In cases where all solutions are disabled we find that different LLMs exhibit
+  markedly different ability to recognize the lack of a feasible solution, with
+  some exhausting their turn budget."
+- There whole process of converting text-to-sql problems into python tools is
+  pretty cool. Do filter out a lot of the problems though. Slightly concerned
+  about how they are determining the multiple paths"
+- Plot of the paper, lovely result:
+[[./images/1761664862.png]]
+- Big models on the full set of tools:
+[[./images/1761664935.png]]
+- Error analysis, major issue is just search?
+[[./images/1761665135.png]]
+- "For large search spaces finding the right tools is more difficult than
+  calling them in the right order"
+- Experiment in the case where the task is impossible, do the models realize
+  this and give up? Fun evaluation. (they don't do great)
+- 
+* Mechanistic Interpretability
+** Finding Safety Neurons in Large Language Models
+https://arxiv.org/abs/2406.14144
+- Identify "safety neurons" within a model that are "responsible for safety behaviors"
+- basically safety alignment via mech interp
+- find shared "key neurons" for both helpfulness and harmlessness, demonstrating
+  a potential explanation for the "alignment tax"
+- MT Workflow: 1) locate potential key model components 2) validate the casual
+  effects of these components
+- normally this is done with activation patching
+- The reason you need new techniques for safety is that you can't really just
+  patch some neurons, its necessarily a natural language generation task
+- Create a new method called generation-time activation contrasting
+- Create "dynamic activation patching" specifcally to try to untangle the
+  long-term effects of certain neurons
+- Explicitly contrastive, you need to take the same model and finetune it to do something
+- Look at the RMSE between the before and after effect of finetuning
+[[./images/20250523-085557.png]]
+- SO its like, on a given prompt how much did the activation of this neuron
+  change after PEFT or something like that?
+- Seems pretty easy. You could do this for any sort of financial QA task
+  really. I wonder how much the PEFT part matters?
+- Their dynamic activation patching (kind of like a step-by-step patching):
+[[./images/20250523-085941.png]]
+- use (IA)^3 as their peft method, apparently has some important properties
+- Validate "cost" just with a reward model
+[[./images/20250523-090214.png]]
+- Some models are already pretty safe it seems like!
+- Seems to be a difference in the neurons they found
+- Ah, they are patching neurons from DPO into the base model, interesting
+- So they do safety training, then patch the changed neurons back into the
+  original model
+- Evaluate capability with wikitext perplextiy, why do people keep doing
+  this. that means nothing!
+- repeat multiple times, seem the same neurons emerging consistently!
+
+* Pyschology
+** The Vectors of Mind
+- L. L. Thurstone (Ladies Love)
+- Spearman introduced a single factor model of intelligence, here we will be
+  introducing a multi-factor view
+- "Professor Spearman deserves much credit for initiating the factor problem"
+- single factor is really two factors, one general one (g) and one task specific one
+- Break everything into:
+  1) A common factor
+  2) A task factor
+  3) An error factor
+- previous to this point, people have been stumbling around with things called
+  "group factors", clumsy agglomerations of tasks
+- Idea of "tetrad differences", which can determine if a single factor explains
+  the test performance
+- "Now it happens that one can readily put together several batteries of tests
+  such that within each battery the criterion is satisfied and therefore, we
+  have a common factor "g" in each battery. But if we take a few tests from each
+  of these batteries and put together a new composite, then the criterion is not
+  satisfied ans we then require more than one factor"
+- Describes a method very briefly and then rambles on about a lot of applications
+- Good source of data potentially

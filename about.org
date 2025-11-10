@@ -1,0 +1,26 @@
+
+The goal with this repository is to create a more structured format for my paper
+notes. My current setup in is demonstrated in ./notes.org. I have a huge org
+file with a few different headers. Each paper has its own header. Each paper has
+a pdf link associated with it. These links are almost (but not always)
+exclusively from arxiv. The notes for each paper are a list of bullet
+points. Importantly each paper optionally has images associated with it.
+
+Here is a list of wants:
+1. Cross-platform. Right now, I can only take notes on a single computer in a
+   single notes file. I would like to be able to take notes from anywhere,
+   including my phone. Ideally, I would like to take notes on my remarkable
+   tablet, but this is more of a stretch goal.
+2. Backups. I would like the entire set of notes to be constantly backed up, so
+   I don't lose it ever.
+3. Simplicity. I don't want something with a lot of complexity that I have to maintain.
+4. Org forward. The main way I will read the written notes is in org. That will
+   be the main UI (which will handle things like inline images).
+5. Search. I would like a way to search over all of my notes for words quickly
+   and easily.
+6. Tags. Right now, I basically associate each paper with a single tag,
+   corresponding to the header. I would like to have more.
+7. Big Org File. I like looking at all of the papers in this big org file. I
+   would like to be able to still do so, so I can search around and read things.
+8. Python. I would like as much of the system to be written in python as
+   possible, since that is the programming language I am most familar with.
