@@ -54,7 +54,12 @@ def import_to_zotero(args):
     for i, paper in enumerate(papers, 1):
         try:
             print(f"\n[{i}/{len(papers)}] Processing: {paper.title}")
-            item_key, was_created = client.create_paper(paper, images_dir, update_existing=True)
+            item_key, was_created = client.create_paper(
+                paper,
+                images_dir,
+                update_existing=True,
+                fetch_metadata=args.fetch_metadata
+            )
 
             if was_created:
                 created_count += 1
@@ -181,6 +186,18 @@ Examples:
         '--continue-on-error',
         action='store_true',
         help='Continue importing even if errors occur'
+    )
+    import_parser.add_argument(
+        '--fetch-metadata',
+        action='store_true',
+        default=True,
+        help='Fetch metadata from URLs using Zotero translators (default: enabled)'
+    )
+    import_parser.add_argument(
+        '--no-fetch-metadata',
+        dest='fetch_metadata',
+        action='store_false',
+        help='Skip metadata fetching from URLs'
     )
     import_parser.set_defaults(func=import_to_zotero)
 

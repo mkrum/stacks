@@ -25,12 +25,14 @@ This project implements bidirectional sync between org-mode notes (stored in `no
 - ✅ Import functionality: Org → Zotero with duplicate detection and updating
 - ✅ Multi-line bullet point support in notes
 - ✅ Base64-embedded images in notes (displays on web/mobile)
+- ✅ **Automatic metadata fetching** (`src/citoid_fetcher.py`) - Uses Wikipedia's Citoid service (Zotero translators) to automatically fetch bibliographic data from URLs
 
 **Tested & Working:**
 - ✅ Import creates new papers with notes and images
 - ✅ Duplicate detection by URL and title
 - ✅ Updating existing papers with latest notes
 - ✅ Images display correctly in Zotero web interface
+- ✅ Automatic metadata fetching from URLs (arXiv, DOIs, journal pages, PubMed, etc.)
 
 **Pending:**
 - ⬜ Export script: Zotero → Org (code exists, needs testing)
@@ -87,7 +89,7 @@ https://arxiv.org/abs/2024.12345
 [[./images/fig1.png]]
 ```
 
-### Zotero Structure
+### Zotero Structure (As Implemented)
 ```
 Paper Item (preprint/journalArticle/etc)
 ├─ title: "Paper Title"
@@ -95,13 +97,13 @@ Paper Item (preprint/journalArticle/etc)
 ├─ tags: [{'tag': 'General'}]  ← Category becomes a tag
 ├─ itemType: "preprint"
 │
-├─ Child: Note Item
-│  └─ note: "<p>Note content</p>"  ← HTML format
-│
-└─ Child: Attachment Items (images)
-   ├─ linkMode: "embedded_image"
-   ├─ filename: "fig1.png"
-   └─ Referenced in note via: <img data-attachment-key="ZOTERO_KEY">
+└─ Child: Note Item
+   └─ note: "<div data-schema-version=\"9\">
+              <ul>
+                <li>Bullet point with continuation lines</li>
+              </ul>
+              <p><img src=\"data:image/png;base64,...\" width=\"400\"></p>
+            </div>"
 ```
 
 ### Key Design Decisions
@@ -112,11 +114,22 @@ Paper Item (preprint/journalArticle/etc)
 
 2. **Category → Tags**: L1 headers in org-mode become Zotero tags
 
-3. **Notes as HTML**: Zotero notes use HTML; must convert org-mode ↔ HTML
+3. **Notes as HTML**: Zotero notes use HTML; convert org-mode ↔ HTML
+   - Multi-line bullet points: Continuation lines (indented) are properly combined
+   - Quote blocks: `#+BEGIN_QUOTE` → `<blockquote>`
+   - Paragraphs and lists properly formatted
 
-4. **Embedded Images**:
-   - In Zotero: Attachments with `linkMode="embedded_image"` referenced via `data-attachment-key`
+4. **Base64-Embedded Images** (Final Implementation):
+   - Images are embedded directly in note HTML as base64 data URLs
+   - Format: `<img src="data:image/png;base64,..." width="400">`
+   - **Pros**: Works perfectly on web and mobile, no separate attachments needed
+   - **Cons**: Increases note size, but this is acceptable for reasonable image counts
    - In Org: Standard `[[./images/filename.png]]` syntax
+
+5. **Duplicate Detection**:
+   - Checks by URL first (most reliable), then by title
+   - Updates existing papers instead of creating duplicates
+   - Caches items list for performance during batch imports
 
 ## Python Data Model
 
@@ -494,35 +507,140 @@ print(f'Items: {len(zot.items())}')
 - **Org-mode Syntax**: https://orgmode.org/manual/
 - **UV Package Manager**: https://github.com/astral-sh/uv
 
+## Quick Start
+
+### Import All Papers to Zotero
+```bash
+# Check current status
+uv run python -m src.cli status
+
+# Import all papers (creates new, updates existing)
+# By default, this fetches metadata from URLs using Zotero translators
+uv run python -m src.cli import
+
+# Import with a limit (for testing)
+uv run python -m src.cli import --limit 10
+
+# Import without metadata fetching (faster, but less metadata)
+uv run python -m src.cli import --no-fetch-metadata
+
+# Import and continue on errors
+uv run python -m src.cli import --continue-on-error
+```
+
+### Export from Zotero to Org
+```bash
+# Export all papers from Zotero to notes.org
+uv run python -m src.cli export
+
+# Export to a different file
+uv run python -m src.cli export --output notes_backup.org
+```
+
+### How It Works
+
+**Import Process (org → Zotero):**
+1. Parses `notes.org` to extract papers, notes, and images
+2. For each paper:
+   - Checks if it already exists (by URL or title)
+   - If exists: Updates with latest notes and images
+   - If new: Creates paper with notes and base64-embedded images
+3. Reports: Created X, Updated Y, Errors Z
+
+**Export Process (Zotero → org):**
+1. Fetches all papers from Zotero
+2. Converts HTML notes back to org-mode format
+3. Extracts images from base64 and saves to `images/` directory
+4. Generates `notes.org` with original structure
+
 ## Next Steps
 
-1. Implement `src/models.py` with Paper dataclass
-2. Implement `src/org_parser.py` to parse notes.org
-3. Test parser on actual notes.org (81 papers)
-4. Implement `src/html_converter.py` for org ↔ HTML
-5. Implement `src/zotero_client.py` wrapper
-6. Implement import script (org → Zotero)
-7. Test import with small subset
-8. Implement export script (Zotero → org)
-9. Test full round-trip
-10. Add bidirectional sync logic
-11. Test on mobile
-12. Polish and document
+**Ready Now:**
+1. ✅ Import all 66 papers to Zotero: `uv run python -m src.cli import`
+2. ✅ Verify on Zotero web interface (check notes and images)
+3. ✅ Test mobile app (notes and images should display)
 
-## Time Estimate
+**To Implement:**
+4. ⬜ Test export script: `uv run python -m src.cli export`
+5. ⬜ Verify round-trip fidelity (org → Zotero → org)
+6. ⬜ Add bidirectional sync with conflict detection
+7. ⬜ Add manual sync workflow: edit on mobile → export → merge
 
-- **Phase 1** (Parsing): 4-6 hours
-- **Phase 2** (Zotero Integration): 3-4 hours
-- **Phase 3** (Bidirectional Sync): 2-3 hours
-- **Phase 4** (CLI & Testing): 1-2 hours
-- **Total**: ~10-15 hours (fits in a weekend)
+**Future Enhancements:**
+- Automatic sync daemon (watch for changes)
+- Conflict resolution UI
+- Support for Zotero collections (not just tags)
+- PDF attachment handling
 
 ## Success Criteria
 
-✅ Can import all 81 papers from notes.org to Zotero
-✅ All 130+ images properly attached and referenced
-✅ Can export from Zotero back to identical notes.org
-✅ Can add paper on mobile → sync → appears in org
-✅ Can edit in Emacs → sync → appears on mobile
-✅ Bidirectional sync handles conflicts gracefully
-✅ All original org-mode structure preserved
+**Completed:**
+- ✅ Can import 66 papers from notes.org to Zotero
+- ✅ All 122 images properly embedded in notes (base64)
+- ✅ Multi-line bullet points preserved correctly
+- ✅ Duplicate detection prevents creating copies
+- ✅ Updating existing papers works correctly
+- ✅ Images display on Zotero web interface
+
+**To Test:**
+- ⬜ Export from Zotero back to notes.org
+- ⬜ Round-trip produces identical/acceptable org file
+- ⬜ Can add paper on mobile → export → appears in org
+- ⬜ Can edit in Emacs → import → appears on mobile
+- ⬜ All original org-mode structure preserved
+
+## Known Limitations & Trade-offs
+
+1. **Base64 Images**: Images are embedded as base64 in HTML, which increases note size. This is acceptable for reasonable image counts (<10 per paper) but may be slow for papers with many large images.
+
+2. **No Conflict Detection Yet**: If you edit the same paper in both org-mode and Zotero, the last import/export wins. Manual conflict resolution required.
+
+3. **Quote Block Formatting**: Quote blocks lose some newline formatting in round-trip conversion (HTML treats multiple newlines as one).
+
+4. **No PDF Attachments**: Currently only handles notes and images. PDF attachments are ignored.
+
+5. **Tags = Categories**: Only the L1 header (category) becomes a tag. No support for additional tagging yet.
+
+## Troubleshooting
+
+### Import Issues
+
+**"Zotero credentials not found"**
+- Check that `.env` file exists with `ZOTERO_API_KEY` and `ZOTERO_USER_ID`
+- Verify credentials at https://www.zotero.org/settings/keys
+
+**"Image not found" warnings**
+- Ensure images exist in the `images/` directory
+- Check that image paths in notes.org match actual filenames
+
+**Duplicates being created**
+- Duplicate detection uses URL (primary) or title (fallback)
+- Papers without URLs may create duplicates if titles don't match exactly
+- Manually delete duplicates from Zotero web interface
+
+### Performance
+
+**Import is slow**
+- Normal! Each paper requires multiple API calls (create item, create note, etc.)
+- Average: ~2-3 seconds per paper
+- 66 papers ≈ 3-4 minutes total
+- Use `--limit` flag to test with smaller batches first
+
+**Large images causing issues**
+- Base64 encoding increases size by ~33%
+- Consider compressing images before import if notes become too large
+- Zotero has no strict size limit, but very large notes may be slow on mobile
+
+### Verification
+
+**Check import success:**
+1. Go to https://www.zotero.org/
+2. Click on "My Library"
+3. Look for papers with your tags (General, To Read, etc.)
+4. Click on a paper → right panel shows notes with images
+
+**Check mobile:**
+1. Open Zotero app (iOS/Android)
+2. Navigate to paper
+3. Tap notes section
+4. Images should display inline

@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 
 from .models import Paper, ImageAttachment
 from .html_converter import org_to_html, html_to_org, extract_image_references
+from .citoid_fetcher import fetch_metadata_from_url, enrich_item_with_metadata
 
 
 # Load environment variables
@@ -103,13 +104,14 @@ class ZoteroClient:
 
         return None
 
-    def create_paper(self, paper: Paper, images_dir: str = "./images", update_existing: bool = True) -> tuple[str, bool]:
+    def create_paper(self, paper: Paper, images_dir: str = "./images", update_existing: bool = True, fetch_metadata: bool = True) -> tuple[str, bool]:
         """Create a paper in Zotero with notes and images, or update if exists.
 
         Args:
             paper: Paper object to create
             images_dir: Directory containing image files
             update_existing: If True, update existing papers; if False, skip them (default: True)
+            fetch_metadata: If True, fetch metadata from URL using Citoid/Zotero translators (default: True)
 
         Returns:
             Tuple of (item_key, was_created) where was_created is True for new items
@@ -133,9 +135,19 @@ class ZoteroClient:
                 print(f"Paper already exists, skipping: '{paper.title}' (key: {existing_key})")
                 return existing_key, False
 
+        # Try to fetch metadata from URL using Citoid/Zotero translators
+        fetched_metadata = None
+        if fetch_metadata and paper.url:
+            print(f"Fetching metadata from URL: {paper.url}")
+            fetched_metadata = fetch_metadata_from_url(paper.url)
+            if fetched_metadata:
+                print(f"✓ Fetched metadata: {fetched_metadata.get('itemType', 'unknown type')}, "
+                      f"{len(fetched_metadata.get('creators', []))} authors")
+
         # Create the paper item
         item_template = self.zot.item_template(paper.zotero_item_type)
 
+        # Set basic fields from paper
         item_template['title'] = paper.title
         if paper.url:
             item_template['url'] = paper.url
@@ -143,6 +155,13 @@ class ZoteroClient:
         # Add tags: category + any additional tags
         all_tags = [{'tag': paper.category}] + [{'tag': tag} for tag in paper.tags]
         item_template['tags'] = all_tags
+
+        # Enrich with fetched metadata if available
+        if fetched_metadata:
+            item_template = enrich_item_with_metadata(item_template, fetched_metadata)
+            # Preserve our category tag even if Citoid adds others
+            item_template['tags'] = all_tags + [tag for tag in item_template.get('tags', [])
+                                                 if tag not in all_tags]
 
         # Create the item
         resp = self.zot.create_items([item_template])
