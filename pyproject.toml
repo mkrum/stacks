@@ -5,5 +5,8 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "pyzotero>=1.7.5",
+    "beautifulsoup4>=4.14.2",
+    "pypandoc>=1.16",
+    "python-dotenv>=1.2.1",
+    "pyzotero[cli]>=1.7.5",
 ]

@@ -1,40 +1,4 @@
 
-* To Read
-** K-Level Reasoning: Establishing Higher Order Beliefs in Large Language Models for Strategic Reasoning
-https://arxiv.org/abs/2402.01521
-
-** Reasoning, Memorization, and Fine-Tuning Language Models for Non-Cooperative Games
-https://arxiv.org/abs/2410.14890
-** Be Selfish, But Wisely: Investigating the Impact of Agent Personality in Mixed-Motive Human-Agent Interactions
-https://arxiv.org/abs/2310.14404
-
-** Assessing Logical Puzzle Solving in Large Language Models: Insights from a Minesweeper Case Study
-https://arxiv.org/abs/2311.07387
-** Large Language Model Strategic Reasoning Evaluation through Behavioral Game Theory
-https://arxiv.org/abs/2502.20432
-
-** Are Large Language Models Strategic Decision Makers? A Study of Performance and Bias in Two-Player Non-Zero-Sum Games
-https://arxiv.org/abs/2407.04467
-
-** Playing repeated games with Large Language Models
-https://arxiv.org/pdf/2305.16867
-
-** Codenames as a Benchmark for Large Language Models
-https://arxiv.org/abs/2412.11373
-
-** Put Your Money Where Your Mouth Is: Evaluating Strategic Planning and Execution of LLM Agents in an Auction Arena
-https://arxiv.org/abs/2310.05746
-** Comprehensive Reassessment of Large-Scale Evaluation Outcomes in LLMs: A Multifaceted Statistical Approach
-http://arxiv.org/abs/2403.15250
-** When Benchmarks are Targets: Revealing the Sensitivity of Large Language Model Leaderboards
-https://arxiv.org/abs/2402.01781
-
-** Building an evaluation scale using item response theory
-** Understanding deep learning performance through an examination of test set difficulty: A psychometric case study
-** Clustering examples in multi-dataset benchmarks with item response theory
-** Re-evaluating Open-ended Evaluation of Large Language Models
-https://arxiv.org/abs/2502.20170
-
 * General
 ** LLM as a Mastermind: A Survey of Strategic Reasoning with Large Language Models
 https://arxiv.org/abs/2404.01230
